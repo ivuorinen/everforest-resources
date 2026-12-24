@@ -48,7 +48,17 @@
     }
   },
   "files": {
-    "includes": ["scripts/**/*.mjs", "scripts/**/*.js", "*.json", "*.mjs", "*.js"],
+    "includes": [
+      "scripts/**/*.mjs",
+      "scripts/**/*.js",
+      "tests/**/*.mjs",
+      "tests/**/*.js",
+      "web/css/*.css",
+      "!web/css/template.css",
+      "*.json",
+      "*.mjs",
+      "*.js"
+    ],
     "ignoreUnknown": false
   }
 }
