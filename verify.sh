@@ -1,67 +1,32 @@
 #!/usr/bin/env bash
 
-# Everforest Resources Verifier
-# Verifies generated configurations in a Docker container
+# Starts the real command line tools with the generated themes, in a container.
+# Themes that a tool ignores or rejects look fine to every other check.
+#
+# ENGINE selects the container engine: docker (default) or podman.
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="${SCRIPT_DIR}"
-ENGINE="${ENGINE:-docker}"
+readonly ENGINE="${ENGINE:-docker}"
+readonly IMAGE="everforest-verify"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly PROJECT_DIR
 
-echo "🔍 Verifying Everforest configurations with ${ENGINE}..."
-
-# Create temporary Dockerfile
-DOCKERFILE=$(mktemp)
-cat >"${DOCKERFILE}" <<'EOF'
-FROM ubuntu:22.04
-
-# Install essential tools for verification
-RUN apt-get update && apt-get install -y \
-    curl \
-    git \
-    fish \
-    tmux \
-    fzf \
-    bat \
-    ripgrep \
-    htop \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install starship
-RUN curl -sS https://starship.rs/install.sh | sh -s -- -y
-
-# Create a test user
-RUN useradd -m -s /bin/bash testuser
-USER testuser
-WORKDIR /home/testuser
-
-# Copy configurations
-COPY --chown=testuser:testuser cli/ ./cli/
-
-# Set up PATH
-ENV PATH="/home/testuser/.local/bin:$PATH"
-
-# Verification script
-RUN echo '#!/bin/bash' > verify.sh && \
-    echo 'set -euo pipefail' >> verify.sh && \
-    echo 'echo "🎨 Testing Everforest configurations..."' >> verify.sh && \
-    echo 'echo "✅ Container verification complete!"' >> verify.sh && \
-    chmod +x verify.sh
-
-CMD ["./verify.sh"]
+"$ENGINE" build --tag "$IMAGE" - <<'EOF'
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends \
+    atuin bat btm btop eza fd-find fish fzf git git-delta glances htop jq kitty \
+    lazygit less lf mc neovim ranger ripgrep starship tig tmux zoxide zsh \
+    zsh-syntax-highlighting \
+  && rm -rf /var/lib/apt/lists/* \
+  && ln -s /usr/bin/batcat /usr/local/bin/bat \
+  && ln -s /usr/bin/fdfind /usr/local/bin/fd \
+  && useradd --create-home verify
+USER verify
+ENV LANG=C.UTF-8 COLORTERM=truecolor TERM=xterm-256color SHELL=/bin/bash
+WORKDIR /home/verify
 EOF
 
-# Build and run container
-CONTAINER_NAME="everforest-verify-$(date +%s)"
-
-echo "📦 Building verification container..."
-"${ENGINE}" build -f "${DOCKERFILE}" -t "${CONTAINER_NAME}" "${PROJECT_ROOT}"
-
-echo "🏃 Running verification..."
-"${ENGINE}" run --rm "${CONTAINER_NAME}"
-
-# Cleanup
-rm -f "${DOCKERFILE}"
-
-echo "✅ Verification complete!"
+"$ENGINE" run --rm --network none --volume "$PROJECT_DIR:/repo:ro" "$IMAGE" \
+  bash /repo/tests/verify-tools.sh
