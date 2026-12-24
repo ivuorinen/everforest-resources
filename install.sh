@@ -1,74 +1,214 @@
 #!/usr/bin/env bash
 
-# Everforest Resources - Universal Installer
-# Installs themes across terminals, editors, CLI tools, and web components
+# Installs the Everforest themes for the tools it finds. Works with the bash 3.2
+# of macOS.
 
 set -euo pipefail
 
-# Configuration
-readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-readonly CONFIG_DIR="${HOME}/.config"
-readonly BACKUP_DIR="${HOME}/.everforest-backup-$(date +%Y%m%d-%H%M%S)"
-readonly DEFAULT_VARIANT="${EVERFOREST_VARIANT:-dark-medium}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP_DIR="$HOME/.everforest-backup-$(date +%Y%m%d-%H%M%S)"
+readonly SCRIPT_DIR BACKUP_DIR
+readonly VARIANTS="dark-hard dark-medium dark-soft light-hard light-medium light-soft"
 
-# Colors for output
-readonly RED='\033[0;31m'
-readonly GREEN='\033[0;32m'
-readonly YELLOW='\033[1;33m'
-readonly BLUE='\033[0;34m'
-readonly PURPLE='\033[0;35m'
-readonly CYAN='\033[0;36m'
-readonly NC='\033[0m' # No Color
+variants="${EVERFOREST_VARIANT:-}"
+category="all"
+dry_run=false
+force=false
+backup=false
+found=0
+failed=0
+kept=0
+hints=""
 
-# Logging functions
-log_info() { echo -e "${BLUE}ℹ️  $1${NC}"; }
-log_success() { echo -e "${GREEN}✅ $1${NC}"; }
-log_warning() { echo -e "${YELLOW}⚠️  $1${NC}"; }
-log_error() { echo -e "${RED}❌ $1${NC}"; }
-log_header() { echo -e "${PURPLE}🎨 $1${NC}"; }
-
-# Usage information
-usage() {
-  cat <<EOF
-Everforest Resources Installer
-
-Usage: $0 [OPTIONS] [CATEGORY]
-
-OPTIONS:
-    -h, --help          Show this help message
-    -v, --variant       Set theme variant (default: dark-medium)
-    -b, --backup        Create backup of existing configs
-    -n, --dry-run       Show what would be installed without doing it
-    -f, --force         Overwrite existing configurations
-    --list-variants     List available theme variants
-
-CATEGORIES:
-    all                 Install all themes (default)
-    terminals           Install terminal emulator themes
-    editors             Install code editor themes
-    cli                 Install CLI tool configurations
-    web                 Install web development resources
-
-VARIANTS:
-    dark-hard, dark-medium, dark-soft
-    light-hard, light-medium, light-soft
-
-EXAMPLES:
-    $0                          # Install all categories with all variants
-    $0 --variant light-medium   # Install all with light-medium variant only
-    $0 terminals                # Install terminal themes for all variants
-    $0 --dry-run cli            # Preview CLI installation (all variants)
-
+# One line per theme file, except for VS Code, see install_vscode:
+#   category | command | directory | source | file | how to activate it
+#
+# A theme is installed when the command exists or the directory does. The
+# directory is relative to the home directory and may be a pattern, the file is
+# relative to the directory. A * in the last three columns stands for the
+# variant. It is part of every file name, so variants never overwrite each other.
+themes() {
+  cat <<'EOF'
+terminals|alacritty|.config/alacritty|terminals/alacritty/everforest-*.toml|themes/everforest-*.toml|Alacritty: import = ["~/.config/alacritty/themes/everforest-*.toml"] under [general] in alacritty.toml
+terminals|ghostty|.config/ghostty|terminals/ghostty/everforest-*.conf|themes/everforest-*|Ghostty: theme = everforest-* in the config file
+terminals|kitty|.config/kitty|terminals/kitty/everforest-*.conf|themes/everforest-*.conf|Kitty: include themes/everforest-*.conf in kitty.conf
+terminals|wezterm|.config/wezterm|terminals/wezterm/everforest-*.lua|colors/everforest-*.lua|WezTerm: config.colors = require("colors.everforest-*") in wezterm.lua
+terminals||AppData/Local|terminals/windows-terminal/everforest-*.json|Microsoft/Windows Terminal/Fragments/everforest-resources/everforest-*.json|Windows Terminal: restart it and choose the color scheme in the settings
+editors|nvim|.config/nvim|editors/vim-nvim/everforest-*.lua|colors/everforest-*.lua|Neovim: vim.cmd.colorscheme("everforest-*") in init.lua
+editors|nvim|.config/nvim|editors/vim-nvim/everforest_minimal.lua|lua/everforest_minimal.lua|
+editors||.config/JetBrains/*20[0-9][0-9].*|editors/jetbrains/everforest-*.icls|colors/everforest-*.icls|JetBrains: restart the IDE and choose Settings > Editor > Color Scheme
+editors||Library/Application Support/JetBrains/*20[0-9][0-9].*|editors/jetbrains/everforest-*.icls|colors/everforest-*.icls|JetBrains: restart the IDE and choose Settings > Editor > Color Scheme
+editors|zed|.config/zed|editors/zed/everforest-*.json|themes/everforest-*.json|Zed: run "theme selector: toggle"
+editors||.config/sublime-text/Packages/User|editors/sublime/everforest-*.tmTheme|everforest-*.tmTheme|Sublime Text: Preferences > Select Color Scheme
+editors||Library/Application Support/Sublime Text/Packages/User|editors/sublime/everforest-*.tmTheme|everforest-*.tmTheme|Sublime Text: Preferences > Select Color Scheme
+cli|atuin|.config/atuin|cli/atuin/everforest-*.toml|themes/everforest-*.toml|Atuin: name = "everforest-*" under [theme] in config.toml
+cli|bat|.config/bat|cli/bat/everforest-*.tmTheme|themes/everforest-*.tmTheme|bat: run "bat cache --build", then add --theme=everforest-* to its config file
+cli|btm|.config/bottom|cli/bottom/bottom-*.toml|themes/everforest-*.toml|bottom: btm -C ~/.config/bottom/themes/everforest-*.toml
+cli|btop|.config/btop|cli/btop/everforest-*.theme|themes/everforest-*.theme|btop: color_theme = "everforest-*" in btop.conf
+cli|delta|.config/delta|cli/delta/gitconfig-*.delta|themes/everforest-*.gitconfig|delta: git config --global include.path ~/.config/delta/themes/everforest-*.gitconfig
+cli|eza|.config/eza|cli/eza/everforest-*.sh|themes/everforest-*.sh|eza: source ~/.config/eza/themes/everforest-*.sh (or .fish)
+cli|eza|.config/eza|cli/eza/everforest-*.fish|themes/everforest-*.fish|
+cli|fish|.config/fish|cli/fish/everforest-*.theme|themes/everforest-*.theme|fish: fish_config theme choose everforest-*
+cli|fzf|.config/fzf|cli/fzf/everforest-*.sh|themes/everforest-*.sh|fzf: source ~/.config/fzf/themes/everforest-*.sh (or .fish)
+cli|fzf|.config/fzf|cli/fzf/everforest-*.fish|themes/everforest-*.fish|
+cli|gitui|.config/gitui|cli/gitui/theme-*.ron|themes/everforest-*.ron|GitUI: gitui --theme themes/everforest-*.ron
+cli|glances|.config/glances|cli/glances/glances-*.conf|themes/everforest-*.conf|Glances: glances -C ~/.config/glances/themes/everforest-*.conf
+cli|htop|.config/htop|cli/htop/htoprc-*|themes/everforest-*|htop: color_scheme=0 in htoprc
+cli|jq|.config/jq|cli/jq/jq-colors-*.sh|themes/everforest-*.sh|jq: source ~/.config/jq/themes/everforest-*.sh
+cli|lazygit|.config/lazygit|cli/lazygit/config-*.yml|themes/everforest-*.yml|LazyGit: export LG_CONFIG_FILE=~/.config/lazygit/config.yml,~/.config/lazygit/themes/everforest-*.yml
+cli|less|.config/less|cli/less/everforest-*.sh|themes/everforest-*.sh|less: source ~/.config/less/themes/everforest-*.sh
+cli|lf|.config/lf|cli/lf/colors-*|themes/everforest-*|lf: copy ~/.config/lf/themes/everforest-* to ~/.config/lf/colors
+cli|ls|.config/ls_colors|cli/ls_colors/everforest-*.sh|themes/everforest-*.sh|LS_COLORS (ls, fd, tree): source ~/.config/ls_colors/themes/everforest-*.sh (or .fish)
+cli|ls|.config/ls_colors|cli/ls_colors/everforest-*.fish|themes/everforest-*.fish|
+cli|ls|.config/ls_colors|cli/ls_colors/dircolors-*|themes/everforest-*.dircolors|
+cli|mc|.local/share/mc|cli/mc/everforest-*.ini|skins/everforest-*.ini|Midnight Commander: mc --skin everforest-*
+cli|neofetch|.config/neofetch|cli/neofetch/config-*.conf|themes/everforest-*.conf|Neofetch: neofetch --config ~/.config/neofetch/themes/everforest-*.conf
+cli|ranger|.config/ranger|cli/ranger/colorscheme-*.py|colorschemes/everforest-*.py|ranger: set colorscheme everforest-* in rc.conf
+cli|rg|.config/ripgrep|cli/ripgrep/.ripgreprc-*|themes/everforest-*|ripgrep: export RIPGREP_CONFIG_PATH=~/.config/ripgrep/themes/everforest-*
+cli|starship|.config/starship|cli/starship/starship-*.toml|themes/everforest-*.toml|Starship: export STARSHIP_CONFIG=~/.config/starship/themes/everforest-*.toml
+cli|tig|.config/tig|cli/tig/config-*|themes/everforest-*|tig: source ~/.config/tig/themes/everforest-* in ~/.config/tig/config
+cli|tmux|.config/tmux|cli/tmux/everforest.tmux-*.conf|themes/everforest-*.conf|tmux: source-file ~/.config/tmux/themes/everforest-*.conf in tmux.conf
+cli|zoxide|.config/zoxide|cli/zoxide/zoxide-*.sh|themes/everforest-*.sh|zoxide: source ~/.config/zoxide/themes/everforest-*.sh
+cli|zsh|.config/zsh|cli/zsh/everforest-*.zsh|themes/everforest-*.zsh|Zsh: source ~/.config/zsh/themes/everforest-*.zsh in ~/.zshrc
+web|cat|.everforest-web|web/css/everforest-*.css|everforest-*.css|
+web|cat|.everforest-web|web/css/everforest.css|everforest.css|Web: link ~/.everforest-web/everforest.css, which follows the light or dark preference
 EOF
 }
 
-# Parse command line arguments
-VARIANT="$DEFAULT_VARIANT"
-CATEGORY="all"
-DRY_RUN=false
-FORCE=false
-CREATE_BACKUP=false
-INSTALL_ALL_VARIANTS=false
+usage() {
+  cat <<EOF
+Usage: $0 [OPTIONS] [CATEGORY]
+
+Installs the themes for every supported tool that is found. Activating a theme
+is left to you; the installer prints how.
+
+OPTIONS:
+    -h, --help            Show this help
+    -v, --variant NAME    Install one variant instead of all six. VS Code always
+                          gets all six
+    -b, --backup          Copy every file to ~/.everforest-backup-* before
+                          replacing it
+    -n, --dry-run         Show what would be installed, change nothing
+    -f, --force           Also replace files that are not Everforest themes
+    --list-variants       List the variants
+
+CATEGORIES:
+    all (default), terminals, editors, cli, web
+
+VARIANTS:
+    ${VARIANTS// /, }
+
+EVERFOREST_VARIANT sets the variant when --variant is not given.
+EOF
+}
+
+warn() { printf '%s\n' "$*" >&2; }
+
+usage_error() {
+  warn "Error: $1"
+  usage >&2
+  exit 1
+}
+
+# Copies a file into the backup directory. A failed copy ends the run, because
+# the next step would replace the only copy there is.
+back_up() {
+  local copy="$BACKUP_DIR/${1#"$HOME"/}"
+  if ! { mkdir -p "$(dirname "$copy")" && cp -p "$1" "$copy"; }; then
+    warn "Error: cannot back up $1, stopping before it is changed"
+    exit 1
+  fi
+}
+
+# Installs one file. A file without the word Everforest in it was not written by
+# this installer and is kept unless --force is given.
+install_file() {
+  local source="$SCRIPT_DIR/$1" destination="$2"
+
+  if [[ ! -f "$source" ]]; then
+    warn "Error: missing source file $source"
+    failed=$((failed + 1))
+    return
+  fi
+  if [[ -e "$destination" ]]; then
+    if cmp -s "$source" "$destination"; then
+      return
+    fi
+    if [[ "$force" == false ]] && ! grep -qi everforest "$destination"; then
+      warn "Keeping $destination, which is not an Everforest theme (--force replaces it)"
+      kept=$((kept + 1))
+      return
+    fi
+  fi
+  if [[ "$dry_run" == true ]]; then
+    echo "Would install $destination"
+    return
+  fi
+  if [[ "$backup" == true && -e "$destination" ]]; then
+    back_up "$destination"
+  fi
+  if mkdir -p "$(dirname "$destination")" && cp "$source" "$destination"; then
+    echo "Installed $destination"
+  else
+    failed=$((failed + 1))
+  fi
+}
+
+# Installs the themes in VS Code as one extension, which always has all variants
+# because its manifest names them. Copying the files is not enough: VS Code only
+# loads the extensions that it has registered itself.
+install_vscode() {
+  local command="$1" build
+
+  found=$((found + 1))
+  hints+='  VS Code: run "Preferences: Color Theme"'$'\n'
+  if [[ "$dry_run" == true ]]; then
+    echo "Would install the VS Code extension with $command --install-extension"
+    return
+  fi
+  build="$(mktemp -d)"
+  mkdir "$build/extension"
+  if cp "$SCRIPT_DIR"/editors/vscode/{package,everforest-theme-*}.json "$build/extension" &&
+    (cd "$build" && pack_extension) &&
+    "$command" --install-extension "$build/everforest.vsix" --force; then
+    echo "Installed the VS Code extension with $command"
+  else
+    warn "Error: could not install the VS Code extension with $command"
+    failed=$((failed + 1))
+  fi
+  rm -r "$build"
+}
+
+# macOS always has zip, many Linux systems only have Python.
+pack_extension() {
+  if command -v zip >/dev/null 2>&1; then
+    zip -qr everforest.vsix extension
+  else
+    python3 -m zipfile -c everforest.vsix extension
+  fi
+}
+
+# Earlier versions put these files where fish runs them at every start. Their
+# colors begin with an unquoted #, a comment in fish, so each start erased the
+# colors of the user.
+remove_old_fish_files() {
+  local variant file
+  for variant in $VARIANTS; do
+    file="$HOME/.config/fish/conf.d/everforest-$variant.fish"
+    if [[ ! -f "$file" ]] || ! grep -q '^# Everforest .* theme for fish shell' "$file"; then
+      continue
+    fi
+    if [[ "$dry_run" == true ]]; then
+      echo "Would remove $file"
+      continue
+    fi
+    if [[ "$backup" == true ]]; then
+      back_up "$file"
+    fi
+    rm "$file"
+    echo "Removed $file, which erased the fish colors"
+  done
+}
 
 while [[ $# -gt 0 ]]; do
   case $1 in
@@ -77,538 +217,88 @@ while [[ $# -gt 0 ]]; do
     exit 0
     ;;
   -v | --variant)
-    VARIANT="$2"
-    shift 2
-    ;;
-  -b | --backup)
-    CREATE_BACKUP=true
+    [[ $# -ge 2 ]] || usage_error "$1 needs a value"
+    variants="$2"
     shift
     ;;
-  -n | --dry-run)
-    DRY_RUN=true
-    shift
-    ;;
-  -f | --force)
-    FORCE=true
-    shift
-    ;;
+  -b | --backup) backup=true ;;
+  -n | --dry-run) dry_run=true ;;
+  -f | --force) force=true ;;
   --list-variants)
-    echo "Available variants:"
-    echo "  dark-hard, dark-medium, dark-soft"
-    echo "  light-hard, light-medium, light-soft"
+    printf '%s\n' "${VARIANTS// /$'\n'}"
     exit 0
     ;;
-  all | terminals | editors | cli | web)
-    CATEGORY="$1"
-    shift
-    ;;
-  *)
-    log_error "Unknown option: $1"
-    usage
-    exit 1
-    ;;
+  all | terminals | editors | cli | web) category="$1" ;;
+  *) usage_error "unknown argument $1" ;;
   esac
+  shift
 done
 
-# If no variant was explicitly set and we're installing all, install all variants
-if [[ "$VARIANT" == "$DEFAULT_VARIANT" && $# -eq 0 ]]; then
-  INSTALL_ALL_VARIANTS=true
+if [[ -n "$variants" && " $VARIANTS " != *" $variants "* ]]; then
+  usage_error "unknown variant $variants"
+fi
+hint_variant="${variants:-VARIANT}"
+variants="${variants:-$VARIANTS}"
+
+if [[ "$category" == all || "$category" == cli ]]; then
+  remove_old_fish_files
 fi
 
-# Tool detection functions
-check_tool() {
-  command -v "$1" >/dev/null 2>&1
-}
-
-check_directory() {
-  [[ -d "$1" ]]
-}
-
-check_config_dir() {
-  local dir="$1"
-  [[ -d "$CONFIG_DIR/$dir" ]] || [[ -d "$HOME/.$dir" ]] || [[ -d "$HOME/Library/Application Support/$dir" ]]
-}
-
-# Check if tool is available (installed or has config directory)
-check_tool_available() {
-  local tool="$1"
-  local config_dir="$2"
-
-  if check_tool "$tool"; then
-    return 0
-  elif check_config_dir "$config_dir"; then
-    return 0
-  else
-    return 1
-  fi
-}
-
-# Install with tool availability check
-install_tool_config() {
-  local tool_name="$1"
-  local config_name="$2"
-  local src="$3"
-  local dest="$4"
-  local display_name="$5"
-
-  if check_tool_available "$tool_name" "$config_name"; then
-    install_file "$src" "$dest" "$display_name" || {
-      if [[ "$DRY_RUN" != "true" ]]; then
-        log_error "Failed to install $display_name"
-        return 1
-      fi
-      # In dry-run mode, continue processing even if install_file failed
-    }
-  else
-    log_info "Skipping $display_name (tool not installed and no config directory found)"
-  fi
-}
-
-# Validate variant
-validate_variant() {
-  local valid_variants=("dark-hard" "dark-medium" "dark-soft" "light-hard" "light-medium" "light-soft")
-  for valid in "${valid_variants[@]}"; do
-    [[ "$VARIANT" == "$valid" ]] && return 0
+if [[ "$category" == all || "$category" == editors ]]; then
+  for vscode in code code-insiders codium; do
+    if command -v "$vscode" >/dev/null 2>&1; then
+      install_vscode "$vscode"
+    fi
   done
-  log_error "Invalid variant: $VARIANT"
-  echo "Valid variants: ${valid_variants[*]}"
+fi
+
+while IFS='|' read -r theme_category tool directory source file hint; do
+  if [[ "$category" != all && "$category" != "$theme_category" ]]; then
+    continue
+  fi
+  if ! roots="$(compgen -G "$HOME/$directory")"; then
+    if [[ -z "$tool" ]] || ! command -v "$tool" >/dev/null 2>&1; then
+      continue
+    fi
+    roots="$HOME/$directory"
+  fi
+
+  found=$((found + 1))
+  if [[ "$source" != *\** ]]; then
+    source_variants="none"
+  else
+    source_variants="$variants"
+  fi
+  while IFS= read -r root; do
+    for variant in $source_variants; do
+      install_file "${source/\*/$variant}" "$root/${file/\*/$variant}"
+    done
+  done <<<"$roots"
+
+  hint="${hint//\*/$hint_variant}"
+  if [[ -n "$hint" && "$hints" != *"$hint"* ]]; then
+    hints+="  $hint"$'\n'
+  fi
+done < <(themes)
+
+if [[ "$found" -eq 0 ]]; then
+  echo "No supported tool found for the category $category"
+  exit 0
+fi
+if [[ "$kept" -gt 0 ]]; then
+  warn "$kept file(s) kept; --force --backup replaces them and keeps a copy"
+fi
+if [[ "$failed" -gt 0 ]]; then
+  warn "Error: $failed file(s) could not be installed"
   exit 1
-}
-
-# Create backup
-create_backup() {
-  [[ "$CREATE_BACKUP" == "false" ]] && return
-
-  log_info "Creating backup at $BACKUP_DIR"
-  mkdir -p "$BACKUP_DIR"
-
-  # Backup common config directories
-  for dir in alacritty kitty wezterm starship tmux htop fish nvim vscode; do
-    if [[ -d "$CONFIG_DIR/$dir" ]]; then
-      cp -r "$CONFIG_DIR/$dir" "$BACKUP_DIR/" 2>/dev/null || true
-    fi
-  done
-
-  log_success "Backup created at $BACKUP_DIR"
-}
-
-# Install file wrapper that handles errors gracefully in dry-run mode
-install_file_safe() {
-  local src="$1"
-  local dest="$2" 
-  local name="$3"
-  
-  install_file "$src" "$dest" "$name" || {
-    if [[ "$DRY_RUN" != "true" ]]; then
-      return 1
-    fi
-    # In dry-run mode, continue even if install failed
-  }
-}
-
-# Install file with safety checks
-install_file() {
-  local src="$1"
-  local dest="$2"
-  local name="$3"
-
-  if [[ ! -f "$src" ]]; then
-    if [[ "$DRY_RUN" == "true" ]]; then
-      log_warning "[DRY RUN] $name source file not found: $src"
-      return 0  # Don't fail in dry-run mode
-    else
-      log_warning "$name source file not found: $src"
-      return 1
-    fi
-  fi
-
-  if [[ -f "$dest" && "$FORCE" == "false" ]]; then
-    if [[ "$DRY_RUN" == "true" ]]; then
-      log_warning "[DRY RUN] $name would overwrite existing file: $dest"
-      return 0  # Don't fail in dry-run mode
-    else
-      log_warning "$name already exists: $dest (use --force to overwrite)"
-      return 1
-    fi
-  fi
-
-  if [[ "$DRY_RUN" == "true" ]]; then
-    log_info "[DRY RUN] Would install $name: $src -> $dest"
-    return 0
-  fi
-
-  mkdir -p "$(dirname "$dest")"
-  cp "$src" "$dest"
-  log_success "Installed $name"
-}
-
-# Install terminal themes
-install_terminals() {
-  log_header "Installing Terminal Themes ($VARIANT)"
-
-  # Alacritty
-  install_tool_config "alacritty" "alacritty" \
-    "$SCRIPT_DIR/terminals/alacritty/everforest-$VARIANT.yml" \
-    "$CONFIG_DIR/alacritty/themes/everforest-$VARIANT.yml" \
-    "Alacritty theme"
-
-  # Kitty
-  install_tool_config "kitty" "kitty" \
-    "$SCRIPT_DIR/terminals/kitty/everforest-$VARIANT.conf" \
-    "$CONFIG_DIR/kitty/themes/everforest-$VARIANT.conf" \
-    "Kitty theme"
-
-  # WezTerm
-  install_tool_config "wezterm" "wezterm" \
-    "$SCRIPT_DIR/terminals/wezterm/everforest-$VARIANT.lua" \
-    "$CONFIG_DIR/wezterm/colors/everforest-$VARIANT.lua" \
-    "WezTerm theme"
-
-  # Windows Terminal (if on Windows or WSL)
-  if [[ -n "${WSL_DISTRO_NAME:-}" ]] || command -v wsl.exe >/dev/null 2>&1; then
-    local wt_dest="$HOME/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState"
-    if [[ -d "$wt_dest" ]]; then
-      install_file \
-        "$SCRIPT_DIR/terminals/windows-terminal/everforest-$VARIANT.json" \
-        "$wt_dest/everforest-$VARIANT.json" \
-        "Windows Terminal theme"
-    else
-      log_info "Skipping Windows Terminal (config directory not found)"
-    fi
-  fi
-
-  # Ghostty
-  install_tool_config "ghostty" "ghostty" \
-    "$SCRIPT_DIR/terminals/ghostty/everforest-$VARIANT.conf" \
-    "$CONFIG_DIR/ghostty/themes/everforest-$VARIANT.conf" \
-    "Ghostty theme"
-}
-
-# Install editor themes
-install_editors() {
-  log_header "Installing Editor Themes ($VARIANT)"
-
-  # Neovim
-  install_file_safe \
-    "$SCRIPT_DIR/editors/vim-nvim/everforest-$VARIANT.lua" \
-    "$CONFIG_DIR/nvim/colors/everforest-$VARIANT.lua" \
-    "Neovim theme"
-
-  # VS Code
-  local vscode_dir="$HOME/.vscode/extensions"
-  [[ -d "$HOME/.vscode-insiders/extensions" ]] && vscode_dir="$HOME/.vscode-insiders/extensions"
-
-  if [[ -d "$vscode_dir" ]]; then
-    mkdir -p "$vscode_dir/everforest-themes/themes"
-    install_file_safe \
-      "$SCRIPT_DIR/editors/vscode/everforest-theme-$VARIANT.json" \
-      "$vscode_dir/everforest-themes/themes/everforest-$VARIANT.json" \
-      "VS Code theme"
-  fi
-
-  # JetBrains
-  local jetbrains_config=""
-  for ide in IntelliJIdea PyCharm WebStorm PhpStorm GoLand RustRover; do
-    local config_path="$HOME/Library/Application Support/JetBrains/$ide*/colors"
-    if [[ -d $config_path ]]; then
-      install_file_safe \
-        "$SCRIPT_DIR/editors/jetbrains/everforest-$VARIANT.xml" \
-        "$config_path/everforest-$VARIANT.icls" \
-        "JetBrains theme"
-      break
-    fi
-  done
-
-  # Zed
-  install_file_safe \
-    "$SCRIPT_DIR/editors/zed/everforest-$VARIANT.json" \
-    "$CONFIG_DIR/zed/themes/everforest-$VARIANT.json" \
-    "Zed theme"
-
-  # Sublime Text
-  local sublime_packages="$HOME/Library/Application Support/Sublime Text/Packages/User"
-  [[ ! -d "$sublime_packages" ]] && sublime_packages="$HOME/.config/sublime-text/Packages/User"
-
-  if [[ -d "$sublime_packages" ]]; then
-    install_file_safe \
-      "$SCRIPT_DIR/editors/sublime/everforest-$VARIANT.tmTheme" \
-      "$sublime_packages/everforest-$VARIANT.tmTheme" \
-      "Sublime Text theme"
-  fi
-}
-
-# Install CLI tools
-install_cli() {
-  log_header "Installing CLI Tools ($VARIANT)"
-
-  # Core shell tools
-  install_tool_config "starship" "starship" \
-    "$SCRIPT_DIR/cli/starship/starship-$VARIANT.toml" \
-    "$CONFIG_DIR/starship/themes/everforest-$VARIANT.toml" \
-    "Starship theme"
-
-  # Install fish colors (all variants - fish can handle multiple themes)
-  if check_tool_available "fish" "fish"; then
-    log_info "Installing Fish colors for all variants..."
-    for variant in dark-hard dark-medium dark-soft light-hard light-medium light-soft; do
-      install_file_safe \
-        "$SCRIPT_DIR/cli/fish/everforest-$variant.fish" \
-        "$CONFIG_DIR/fish/conf.d/everforest-$variant.fish" \
-        "Fish colors ($variant)"
-    done
-  else
-    log_info "Skipping Fish colors (fish not installed and no config directory found)"
-  fi
-
-  # File and directory tools
-  install_file_safe \
-    "$SCRIPT_DIR/cli/ls_colors/everforest-$VARIANT.sh" \
-    "$CONFIG_DIR/dircolors/everforest.sh" \
-    "LS_COLORS"
-
-  install_tool_config "eza" "eza" \
-    "$SCRIPT_DIR/cli/eza/everforest-$VARIANT.sh" \
-    "$CONFIG_DIR/eza/theme.sh" \
-    "eza colors"
-
-  # Git tools
-  install_file_safe \
-    "$SCRIPT_DIR/cli/delta/gitconfig-$VARIANT.delta" \
-    "$CONFIG_DIR/git/everforest-delta" \
-    "Git delta"
-
-  install_tool_config "lazygit" "lazygit" \
-    "$SCRIPT_DIR/cli/lazygit/config-$VARIANT.yml" \
-    "$CONFIG_DIR/lazygit/themes/everforest-$VARIANT.yml" \
-    "LazyGit theme"
-
-  install_tool_config "gitui" "gitui" \
-    "$SCRIPT_DIR/cli/gitui/theme-$VARIANT.ron" \
-    "$CONFIG_DIR/gitui/themes/everforest-$VARIANT.ron" \
-    "GitUI theme"
-
-  # System monitoring
-  install_tool_config "htop" "htop" \
-    "$SCRIPT_DIR/cli/htop/htoprc-$VARIANT" \
-    "$CONFIG_DIR/htop/themes/everforest-$VARIANT" \
-    "htop theme"
-
-  install_tool_config "btop" "btop" \
-    "$SCRIPT_DIR/cli/btop/everforest-$VARIANT.theme" \
-    "$CONFIG_DIR/btop/themes/everforest.theme" \
-    "btop theme"
-
-  install_tool_config "bottom" "bottom" \
-    "$SCRIPT_DIR/cli/bottom/bottom-$VARIANT.toml" \
-    "$CONFIG_DIR/bottom/themes/everforest-$VARIANT.toml" \
-    "bottom theme"
-
-  # Other tools
-  install_tool_config "fzf" "fzf" \
-    "$SCRIPT_DIR/cli/fzf/everforest-$VARIANT.sh" \
-    "$CONFIG_DIR/fzf/everforest.sh" \
-    "FZF colors"
-
-  install_tool_config "tmux" "tmux" \
-    "$SCRIPT_DIR/cli/tmux/everforest.tmux-$VARIANT.conf" \
-    "$CONFIG_DIR/tmux/themes/everforest.conf" \
-    "tmux theme"
-}
-
-# Install web resources
-install_web() {
-  log_header "Installing Web Resources ($VARIANT)"
-
-  local web_dir="$HOME/.everforest-web"
-  mkdir -p "$web_dir"
-
-  install_file_safe \
-    "$SCRIPT_DIR/web/css/everforest-$VARIANT.css" \
-    "$web_dir/everforest-$VARIANT.css" \
-    "CSS theme"
-
-  # Copy demo files
-  if [[ -f "$SCRIPT_DIR/docs/examples/web-demo.html" ]]; then
-    install_file_safe \
-      "$SCRIPT_DIR/docs/examples/web-demo.html" \
-      "$web_dir/demo.html" \
-      "Web demo"
-  fi
-
-  log_info "Web resources installed to $web_dir"
-}
-
-# Print post-installation instructions
-print_instructions() {
-  log_header "Installation Complete!"
-
-  cat <<EOF
-
-Next steps to activate themes:
-
-${CYAN}Terminals:${NC}
-  • Alacritty: Add 'import = ["~/.config/alacritty/themes/everforest-$VARIANT.yml"]' to alacritty.yml
-  • Kitty: Add 'include ~/.config/kitty/themes/everforest-$VARIANT.conf' to kitty.conf
-  • WezTerm: Add 'colors = require("colors.everforest-$VARIANT").colors' to wezterm.lua
-
-${CYAN}Shell:${NC}
-  • Add to your shell config: source ~/.config/fzf/everforest.sh
-  • Add to your shell config: source ~/.config/dircolors/everforest.sh
-  • Fish users: Theme auto-loaded from conf.d/everforest-$VARIANT.fish
-  • Starship: Copy ~/.config/starship/themes/everforest-$VARIANT.toml to ~/.config/starship.toml
-
-${CYAN}Editors:${NC}
-  • Neovim: Use ':colorscheme everforest-$VARIANT'
-  • VS Code: Reload and select theme from Command Palette
-  • JetBrains: Go to Settings → Editor → Color Scheme
-
-${CYAN}CLI Tools:${NC}
-  • LazyGit: Copy ~/.config/lazygit/themes/everforest-$VARIANT.yml to ~/.config/lazygit/config.yml
-  • GitUI: Copy ~/.config/gitui/themes/everforest-$VARIANT.ron to ~/.config/gitui/theme.ron
-  • htop: Copy ~/.config/htop/themes/everforest-$VARIANT to ~/.config/htop/htoprc
-  • bottom: Use --config ~/.config/bottom/themes/everforest-$VARIANT.toml
-
-${CYAN}Environment Variables:${NC}
-  export STARSHIP_CONFIG=~/.config/starship.toml
-  export EVERFOREST_VARIANT=$VARIANT
-
-EOF
-
-  if [[ "$CREATE_BACKUP" == "true" ]]; then
-    log_info "Backup saved to: $BACKUP_DIR"
-  fi
-}
-
-# Print post-installation instructions for all variants
-print_all_variants_instructions() {
-  log_header "Installation Complete - All Variants!"
-
-  cat <<EOF
-
-All Everforest variants have been installed:
-• dark-hard, dark-medium, dark-soft
-• light-hard, light-medium, light-soft
-
-${CYAN}Terminals:${NC}
-  • Alacritty: Choose from ~/.config/alacritty/themes/everforest-*.yml files
-  • Kitty: Choose from ~/.config/kitty/themes/everforest-*.conf files  
-  • WezTerm: Choose from ~/.config/wezterm/colors/everforest-*.lua files
-
-${CYAN}Shell:${NC}
-  • Add to your shell config: source ~/.config/fzf/everforest.sh
-  • Add to your shell config: source ~/.config/dircolors/everforest.sh
-  • Fish users: All variant themes auto-loaded from conf.d/everforest-*.fish
-  • Starship: Choose from ~/.config/starship/themes/everforest-*.toml files
-
-${CYAN}Editors:${NC}
-  • Neovim: Use ':colorscheme everforest-{variant}' with any installed variant
-  • VS Code: Reload and select from available Everforest themes
-  • JetBrains: Multiple Everforest variants available in Color Scheme settings
-
-${CYAN}CLI Tools:${NC}
-  • LazyGit: Choose from ~/.config/lazygit/themes/everforest-*.yml files
-  • GitUI: Choose from ~/.config/gitui/themes/everforest-*.ron files  
-  • htop: Choose from ~/.config/htop/themes/everforest-* files
-  • bottom: Use --config with any ~/.config/bottom/themes/everforest-*.toml
-
-${CYAN}Environment Variables:${NC}
-  export STARSHIP_CONFIG=~/.config/starship.toml
-  export EVERFOREST_VARIANT={your-preferred-variant}
-
-${CYAN}Switch Variants:${NC}
-  Change EVERFOREST_VARIANT environment variable to switch between variants
-  Available variants: dark-hard, dark-medium, dark-soft, light-hard, light-medium, light-soft
-
-EOF
-
-  if [[ "$CREATE_BACKUP" == "true" ]]; then
-    log_info "Backup saved to: $BACKUP_DIR"
-  fi
-}
-
-# Main installation logic
-main() {
-  log_header "Everforest Resources Installer"
-  
-  if [[ "$INSTALL_ALL_VARIANTS" == "true" ]]; then
-    log_info "Installing all variants"
-    log_info "Category: $CATEGORY"
-  else
-    log_info "Variant: $VARIANT"
-    log_info "Category: $CATEGORY"
-  fi
-  
-  [[ "$DRY_RUN" == "true" ]] && log_info "Mode: DRY RUN"
-
-  create_backup
-
-  if [[ "$INSTALL_ALL_VARIANTS" == "true" ]]; then
-    # Install all variants
-    local all_variants=("dark-hard" "dark-medium" "dark-soft" "light-hard" "light-medium" "light-soft")
-    for variant in "${all_variants[@]}"; do
-      VARIANT="$variant"
-      validate_variant
-      
-      log_header "Installing variant: $variant"
-      
-      case "$CATEGORY" in
-      all)
-        install_terminals
-        install_editors
-        install_cli
-        install_web
-        ;;
-      terminals)
-        install_terminals
-        ;;
-      editors)
-        install_editors
-        ;;
-      cli)
-        install_cli
-        ;;
-      web)
-        install_web
-        ;;
-      esac
-    done
-    
-    if [[ "$DRY_RUN" == "false" ]]; then
-      print_all_variants_instructions
-    fi
-  else
-    # Install single variant
-    validate_variant
-    
-    case "$CATEGORY" in
-    all)
-      install_terminals
-      install_editors
-      install_cli
-      install_web
-      ;;
-    terminals)
-      install_terminals
-      ;;
-    editors)
-      install_editors
-      ;;
-    cli)
-      install_cli
-      ;;
-    web)
-      install_web
-      ;;
-    esac
-    
-    [[ "$DRY_RUN" == "false" ]] && print_instructions
-  fi
-  
-  # Ensure dry-run exits successfully
-  if [[ "$DRY_RUN" == "true" ]]; then
-    exit 0
-  fi
-}
-
-# Run main function
-main "$@"
+fi
+
+echo
+echo "To activate a theme:"
+printf '%s' "$hints"
+if [[ "$hint_variant" == VARIANT ]]; then
+  echo "VARIANT is one of ${VARIANTS// /, }"
+fi
+if [[ -d "$BACKUP_DIR" ]]; then
+  echo "Replaced files were copied to $BACKUP_DIR"
+fi
