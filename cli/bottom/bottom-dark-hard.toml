@@ -1,47 +1,57 @@
-# Everforest dark-hard theme
-# Place this in ~/.config/bottom/bottom.toml under [colors] section
+# Everforest dark-hard theme for bottom
+# Generated from template - do not edit manually
 
-[colors]
-# Background colors
-table_header_color = "#d3c6aa"
+[styles.cpu]
 all_entry_color = "#d3c6aa"
-avg_entry_color = "#dbbc7f"
-cpu_entry_color = "#7fbbb3"
-memory_entry_color = "#a7c080"
-network_entry_color = "#d699b6"
-process_entry_color = "#83c092"
-temperature_entry_color = "#e67e80"
-disk_entry_color = "#e69875"
+avg_entry_color = "#e67e80"
+cpu_core_colors = [
+  "#a7c080",
+  "#dbbc7f",
+  "#83c092",
+  "#7fbbb3",
+  "#d699b6",
+  "#e69875",
+]
 
-# Widget colors
-border_color = "#859289"
-highlighted_border_color = "#83c092"
-text_color = "#d3c6aa"
-graph_color = "#7fbbb3"
-cursor_color = "#e69875"
-selected_text_color = "#2b3339"
-selected_bg_color = "#83c092"
-widget_title_color = "#d3c6aa"
+[styles.temp_graph]
+temp_graph_color_styles = [
+  "#a7c080",
+  "#dbbc7f",
+  "#83c092",
+  "#7fbbb3",
+  "#d699b6",
+  "#e69875",
+]
 
-# High/medium/low colors for graphs
+[styles.memory]
+ram_color = "#a7c080"
+cache_color = "#e67e80"
+swap_color = "#dbbc7f"
+arc_color = "#83c092"
+gpu_colors = ["#d699b6", "#7fbbb3", "#e69875"]
+
+[styles.network]
+rx_color = "#a7c080"
+tx_color = "#7fbbb3"
+rx_total_color = "#83c092"
+tx_total_color = "#d699b6"
+
+[styles.battery]
 high_battery_color = "#a7c080"
 medium_battery_color = "#dbbc7f"
 low_battery_color = "#e67e80"
 
-# CPU colors
-cpu_core_colors = ["#7fbbb3", "#83c092", "#d699b6", "#83c092", "#dbbc7f", "#e69875", "#a7c080", "#e67e80"]
+[styles.tables]
+headers = { color = "#e69875", bold = true }
 
-# RAM/Swap colors
-ram_color = "#a7c080"
-swap_color = "#e67e80"
-arc_color = "#dbbc7f"
-gpu_color = "#d699b6"
+[styles.graphs]
+graph_color = "#7a8478"
+legend_text = { color = "#859289" }
 
-# Network colors
-rx_color = "#a7c080"
-tx_color = "#e67e80"
-rx_total_color = "#7fbbb3"
-tx_total_color = "#e69875"
-
-# Process colors
-disabled_text_color = "#859289"
+[styles.widgets]
+border_color = "#495156"
+selected_border_color = "#a7c080"
+widget_title = { color = "#d3c6aa" }
+text = { color = "#d3c6aa" }
+selected_text = { color = "#272e33", bg_color = "#a7c080" }
+disabled_text = { color = "#7a8478" }

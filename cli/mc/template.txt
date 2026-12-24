@@ -1,8 +1,9 @@
-# Everforest skin for Midnight Commander
+# Everforest {{variant}} theme for Midnight Commander
 # Generated from template - do not edit manually
 
 [skin]
-    description = Everforest theme for MC
+    description = {{title}}
+    truecolors = true
 
 [Lines]
     horiz = ─
@@ -29,56 +30,134 @@
 
 [core]
     _default_ = {{fg}};{{bg}}
-    selected = {{fg}};{{bg1}}
+    selected = {{bg}};{{statusline1}}
     marked = {{yellow}};{{bg}}
-    markselect = {{yellow}};{{bg1}}
-    gauge = {{green}};{{bg}}
-    input = {{fg}};{{bg1}}
-    inputmark = {{yellow}};{{bg1}}
-    inputunchanged = {{gray2}};{{bg1}}
-    commandlinemark = {{yellow}};{{bg}}
-    reverse = {{bg}};{{fg}}
+    markselect = {{yellow}};{{bg_visual}}
+    gauge = {{bg}};{{green}}
+    input = {{fg}};{{bg2}}
+    inputunchanged = {{gray2}};{{bg2}}
+    inputmark = {{fg}};{{bg_visual}}
+    disabled = {{gray1}};{{bg1}}
+    reverse = {{fg}};{{bg3}}
+    commandlinemark = {{fg}};{{bg_visual}}
+    header = {{orange}};{{bg}}
+    shadow = {{gray1}};{{bg_dim}}
+    frame = {{gray1}};{{bg}}
 
 [dialog]
-    _default_ = {{fg}};{{bg1}}
-    dfocus = {{blue}};{{bg1}}
-    dhotnormal = {{red}};{{bg1}}
-    dhotfocus = {{red}};{{bg2}}
+    _default_ = {{fg}};{{bg2}}
+    dfocus = {{bg}};{{statusline1}}
+    dhotnormal = {{yellow}};{{bg2}}
+    dhotfocus = {{bg}};{{yellow}}
+    dselnormal = {{fg}};{{bg_visual}}
+    dselfocus = {{bg}};{{statusline1}}
+    dtitle = {{orange}};{{bg2}}
+    dframe = {{gray2}};{{bg2}}
 
 [error]
-    _default_ = {{red}};{{bg}}
-    errdfocus = {{red}};{{bg1}}
-    errdhotnormal = {{yellow}};{{bg}}
-    errdhotfocus = {{yellow}};{{bg1}}
+    _default_ = {{fg}};{{bg_red}}
+    errdfocus = {{bg}};{{red}}
+    errdhotnormal = {{yellow}};{{bg_red}}
+    errdhotfocus = {{bg}};{{yellow}}
+    errdtitle = {{red}};{{bg_red}}
+    errdframe = {{red}};{{bg_red}}
 
 [filehighlight]
     directory = {{blue}};
     executable = {{green}};
     symlink = {{aqua}};
+    hardlink = {{fg}};
     stalelink = {{red}};
-    device = {{purple}};
-    special = {{yellow}};
+    device = {{yellow}};
+    special = {{purple}};
     core = {{red}};
-    temp = {{gray2}};
-    archive = {{orange}};
+    temp = {{gray1}};
+    archive = {{yellow}};
     doc = {{blue}};
     source = {{green}};
-    media = {{purple}};
-    graph = {{aqua}};
-    database = {{yellow}};
+    media = {{aqua}};
+    graph = {{purple}};
+    database = {{orange}};
 
 [menu]
-    _default_ = {{fg}};{{bg1}}
-    menuhot = {{red}};{{bg1}}
-    menusel = {{fg}};{{bg2}}
-    menuhotsel = {{red}};{{bg2}}
+    _default_ = {{fg}};{{bg2}}
+    menusel = {{bg}};{{statusline1}}
+    menuhot = {{yellow}};{{bg2}}
+    menuhotsel = {{bg}};{{yellow}}
     menuinactive = {{gray2}};{{bg1}}
+    menuframe = {{gray2}};{{bg2}}
 
 [popupmenu]
-    _default_ = {{fg}};{{bg1}}
-    menusel = {{fg}};{{bg2}}
-    menutitle = {{blue}};{{bg1}}
+    _default_ = {{fg}};{{bg2}}
+    menusel = {{bg}};{{statusline1}}
+    menutitle = {{orange}};{{bg2}}
+    menuframe = {{gray2}};{{bg2}}
 
 [buttonbar]
     hotkey = {{red}};{{bg}}
-    button = {{fg}};{{bg}}
+    button = {{fg}};{{bg2}}
+
+[statusbar]
+    _default_ = {{gray2}};{{bg2}}
+
+[help]
+    _default_ = {{fg}};{{bg2}}
+    helpitalic = {{red}};{{bg2}}
+    helpbold = {{blue}};{{bg2}}
+    helplink = {{aqua}};{{bg2}}
+    helpslink = {{bg}};{{aqua}}
+    helptitle = {{orange}};{{bg2}}
+    helpframe = {{gray2}};{{bg2}}
+
+[editor]
+    _default_ = {{fg}};{{bg}}
+    editbold = {{yellow}};{{bg}}
+    editmarked = {{fg}};{{bg_visual}}
+    editwhitespace = {{bg4}};{{bg}}
+    editnonprintable = {{red}};{{bg}}
+    editlinestate = {{gray1}};{{bg1}}
+    bookmark = {{fg}};{{bg_red}}
+    bookmarkfound = {{fg}};{{bg_green}}
+    editrightmargin = {{gray1}};{{bg1}}
+    editframe = {{gray1}};{{bg}}
+    editframeactive = {{fg}};{{bg}}
+    editframedrag = {{green}};{{bg}}
+
+[viewer]
+    _default_ = {{fg}};{{bg}}
+    viewbold = {{yellow}};{{bg}}
+    viewunderline = {{blue}};{{bg}}
+    viewboldunderline = {{orange}};{{bg}}
+    viewselected = {{bg}};{{yellow}}
+    viewframe = {{gray1}};{{bg}}
+
+[diffviewer]
+    added = {{fg}};{{bg_green}}
+    changedline = {{fg}};{{bg_blue}}
+    changednew = {{bg}};{{blue}}
+    changed = {{fg}};{{bg_blue}}
+    removed = {{fg}};{{bg_red}}
+    error = {{red}};{{bg}}
+
+[widget-panel]
+    sort-up-char = ↑
+    sort-down-char = ↓
+    hiddenfiles-show-char = •
+    hiddenfiles-hide-char = ○
+    history-prev-item-char = ‹
+    history-next-item-char = ›
+    history-show-list-char = ↓
+    filename-scroll-left-char = ❬
+    filename-scroll-right-char = ❭
+
+[widget-scrollbar]
+    up-char = ▲
+    down-char = ▼
+    left-char = ◀
+    right-char = ▶
+    thumb-char = ■
+    track-char = ▒
+
+[widget-editor]
+    window-state-char = ↕
+    window-close-char = ✕

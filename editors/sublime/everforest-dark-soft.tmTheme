@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Everforest dark-soft theme for Sublime Text -->
+<!-- Everforest dark-soft theme for Sublime Text and bat -->
 <!-- Generated from template - do not edit manually -->
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Everforest</string>
+  <string>Everforest Dark Soft</string>
   <key>settings</key>
   <array>
     <dict>
       <key>settings</key>
       <dict>
         <key>background</key>
-        <string>#323d43</string>
+        <string>#333c43</string>
         <key>foreground</key>
         <string>#d3c6aa</string>
         <key>caret</key>
         <string>#d3c6aa</string>
         <key>selection</key>
-        <string>#434f55</string>
+        <string>#5c3f4f</string>
         <key>selectionForeground</key>
         <string>#d3c6aa</string>
         <key>lineHighlight</key>
@@ -26,7 +26,7 @@
         <key>findHighlight</key>
         <string>#dbbc7f</string>
         <key>findHighlightForeground</key>
-        <string>#323d43</string>
+        <string>#333c43</string>
         <key>selectionBorder</key>
         <string>#434f55</string>
         <key>bracketsForeground</key>
@@ -128,7 +128,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>#e69875</string>
+        <string>#d699b6</string>
       </dict>
     </dict>
     <dict>
@@ -160,10 +160,8 @@
       <string>storage.type</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic</string>
         <key>foreground</key>
-        <string>#7fbbb3</string>
+        <string>#e67e80</string>
       </dict>
     </dict>
     <dict>
@@ -179,15 +177,35 @@
     </dict>
     <dict>
       <key>name</key>
+      <string>Function name</string>
+      <key>scope</key>
+      <string>entity.name.function</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#a7c080</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Operator</string>
+      <key>scope</key>
+      <string>keyword.operator, storage.modifier</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#e69875</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
       <string>Inherited class</string>
       <key>scope</key>
       <string>entity.other.inherited-class</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic underline</string>
         <key>foreground</key>
-        <string>#a7c080</string>
+        <string>#dbbc7f</string>
       </dict>
     </dict>
     <dict>
@@ -197,10 +215,8 @@
       <string>variable.parameter - (variable.parameter.generic)</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic</string>
         <key>foreground</key>
-        <string>#e69875</string>
+        <string>#d3c6aa</string>
       </dict>
     </dict>
     <dict>
@@ -213,7 +229,7 @@
         <key>fontStyle</key>
         <string>italic</string>
         <key>foreground</key>
-        <string>#e67e80</string>
+        <string>#d699b6</string>
       </dict>
     </dict>
     <dict>
@@ -224,7 +240,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>#e67e80</string>
+        <string>#e69875</string>
       </dict>
     </dict>
     <dict>
@@ -235,7 +251,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>#e69875</string>
+        <string>#a7c080</string>
       </dict>
     </dict>
     <dict>
@@ -268,7 +284,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>#d699b6</string>
+        <string>#83c092</string>
       </dict>
     </dict>
     <dict>
@@ -278,10 +294,8 @@
       <string>support.type, support.class</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic</string>
         <key>foreground</key>
-        <string>#7fbbb3</string>
+        <string>#dbbc7f</string>
       </dict>
     </dict>
     <dict>
@@ -305,7 +319,7 @@
         <key>background</key>
         <string>#e67e80</string>
         <key>foreground</key>
-        <string>#323d43</string>
+        <string>#333c43</string>
       </dict>
     </dict>
     <dict>
@@ -318,7 +332,7 @@
         <key>background</key>
         <string>#d699b6</string>
         <key>foreground</key>
-        <string>#323d43</string>
+        <string>#333c43</string>
       </dict>
     </dict>
     <dict>
@@ -373,7 +387,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>#e67e80</string>
+        <string>#e69875</string>
       </dict>
     </dict>
     <dict>
@@ -538,7 +552,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>#dbbc7f</string>
+        <string>#7fbbb3</string>
       </dict>
     </dict>
   </array>

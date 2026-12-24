@@ -1,22 +1,21 @@
-# Everforest theme for ripgrep
-# Place this in ~/.ripgreprc or set RIPGREP_CONFIG_PATH
+# Everforest {{variant}} theme for ripgrep
+# Generated from template - do not edit manually
 
-# Color configuration using ANSI codes
-# Format: --colors=TYPE:STYLE:ANSICODE
+# Set RIPGREP_CONFIG_PATH to the path of this file
 
-# Match highlighting - use bright green for matches
---colors=match:fg:{{green}}
+# Match highlighting - use green for matches
+--colors=match:fg:{{green|rgb}}
 --colors=match:style:bold
 
 # Line numbers - use gray for line numbers
---colors=line:fg:{{gray3}}
+--colors=line:fg:{{gray1|rgb}}
 
 # File paths - use blue for file paths
---colors=path:fg:{{blue}}
+--colors=path:fg:{{blue|rgb}}
 --colors=path:style:bold
 
 # Column numbers - use gray for column numbers
---colors=column:fg:{{gray3}}
+--colors=column:fg:{{gray1|rgb}}
 
 # General ripgrep configuration
 --smart-case

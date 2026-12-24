@@ -2,21 +2,22 @@
 # Generated from template - do not edit manually
 
 [delta]
-    syntax-theme = none
-    file-style = bold
-    file-decoration-style = none
-    hunk-header-decoration-style = cyan box ul
-    line-numbers = true
-    line-numbers-left-style = cyan
-    line-numbers-right-style = cyan
-    line-numbers-minus-style = red
-    line-numbers-plus-style = green
-    line-numbers-zero-style = "#b3c0b0"
-    minus-style = syntax "#e67e80"
-    minus-emph-style = syntax "#e67e80"
-    plus-style = syntax "#a7c080"
-    plus-emph-style = syntax "#a7c080"
-    zero-style = syntax
-    blame-code-style = syntax
-    blame-format = "{author:<18} ({commit:>8}) {timestamp:^16} "
-    blame-palette = "#a6b0a0" "#b3c0b0" "#c0cdb8"
+  light = true
+  syntax-theme = none
+  file-style = bold "#8da101"
+  file-decoration-style = none
+  hunk-header-decoration-style = "#a6b0a0" box ul
+  line-numbers = true
+  line-numbers-left-style = "#a6b0a0"
+  line-numbers-right-style = "#a6b0a0"
+  line-numbers-minus-style = "#f85552"
+  line-numbers-plus-style = "#8da101"
+  line-numbers-zero-style = "#a6b0a0"
+  minus-style = "#5c6a72" "#fde3da"
+  minus-emph-style = bold "#f85552" "#fde3da"
+  plus-style = "#5c6a72" "#f0f1d2"
+  plus-emph-style = bold "#8da101" "#f0f1d2"
+  zero-style = "#5c6a72"
+  blame-code-style = "#5c6a72"
+  blame-format = "{author:<18} ({commit:>8}) {timestamp:^16} "
+  blame-palette = "#fdf6e3" "#f4f0d9" "#efebd4"

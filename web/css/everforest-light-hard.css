@@ -1,28 +1,33 @@
-/* Everforest light-hard theme */
+/* Everforest light-hard theme for CSS */
 /* Generated from template - do not edit manually */
 
 :root {
   /* Background colors */
-  --everforest-bg: #fdf6e3;
-  --everforest-bg1: #f4f0d9;
-  --everforest-bg2: #efebd4;
+  --everforest-bg: #fffbef;
+  --everforest-bg1: #f8f5e4;
+  --everforest-bg2: #f2efdf;
+  --everforest-bg-selection: #f0f2d4;
+  --everforest-bg-red: #ffe7de;
+  --everforest-bg-yellow: #fef2d5;
+  --everforest-bg-green: #f3f5d9;
+  --everforest-bg-blue: #ecf5ed;
 
   /* Foreground colors */
   --everforest-fg: #5c6a72;
 
   /* Accent colors */
-  --everforest-red: #e67e80;
-  --everforest-orange: #e69875;
-  --everforest-yellow: #dbbc7f;
-  --everforest-green: #a7c080;
-  --everforest-aqua: #83c092;
-  --everforest-blue: #7fbbb3;
-  --everforest-purple: #d699b6;
+  --everforest-red: #f85552;
+  --everforest-orange: #f57d26;
+  --everforest-yellow: #dfa000;
+  --everforest-green: #8da101;
+  --everforest-aqua: #35a77c;
+  --everforest-blue: #3a94c5;
+  --everforest-purple: #df69ba;
 
   /* Gray scale */
   --everforest-gray1: #a6b0a0;
-  --everforest-gray2: #b3c0b0;
-  --everforest-gray3: #c0cdb8;
+  --everforest-gray2: #939f91;
+  --everforest-gray3: #829181;
 }
 
 /* Base theme application */
@@ -32,38 +37,90 @@
 }
 
 /* Background utilities */
-.bg-everforest { background-color: var(--everforest-bg); }
-.bg-everforest-1 { background-color: var(--everforest-bg1); }
-.bg-everforest-2 { background-color: var(--everforest-bg2); }
+.bg-everforest {
+  background-color: var(--everforest-bg);
+}
+.bg-everforest-1 {
+  background-color: var(--everforest-bg1);
+}
+.bg-everforest-2 {
+  background-color: var(--everforest-bg2);
+}
 
 /* Text color utilities */
-.text-everforest { color: var(--everforest-fg); }
-.text-everforest-red { color: var(--everforest-red); }
-.text-everforest-orange { color: var(--everforest-orange); }
-.text-everforest-yellow { color: var(--everforest-yellow); }
-.text-everforest-green { color: var(--everforest-green); }
-.text-everforest-aqua { color: var(--everforest-aqua); }
-.text-everforest-blue { color: var(--everforest-blue); }
-.text-everforest-purple { color: var(--everforest-purple); }
-.text-everforest-gray1 { color: var(--everforest-gray1); }
-.text-everforest-gray2 { color: var(--everforest-gray2); }
-.text-everforest-gray3 { color: var(--everforest-gray3); }
+.text-everforest {
+  color: var(--everforest-fg);
+}
+.text-everforest-red {
+  color: var(--everforest-red);
+}
+.text-everforest-orange {
+  color: var(--everforest-orange);
+}
+.text-everforest-yellow {
+  color: var(--everforest-yellow);
+}
+.text-everforest-green {
+  color: var(--everforest-green);
+}
+.text-everforest-aqua {
+  color: var(--everforest-aqua);
+}
+.text-everforest-blue {
+  color: var(--everforest-blue);
+}
+.text-everforest-purple {
+  color: var(--everforest-purple);
+}
+.text-everforest-gray1 {
+  color: var(--everforest-gray1);
+}
+.text-everforest-gray2 {
+  color: var(--everforest-gray2);
+}
+.text-everforest-gray3 {
+  color: var(--everforest-gray3);
+}
 
 /* Border utilities */
-.border-everforest { border-color: var(--everforest-gray2); }
-.border-everforest-red { border-color: var(--everforest-red); }
-.border-everforest-green { border-color: var(--everforest-green); }
-.border-everforest-blue { border-color: var(--everforest-blue); }
-.border-everforest-yellow { border-color: var(--everforest-yellow); }
+.border-everforest {
+  border-color: var(--everforest-gray2);
+}
+.border-everforest-red {
+  border-color: var(--everforest-red);
+}
+.border-everforest-green {
+  border-color: var(--everforest-green);
+}
+.border-everforest-blue {
+  border-color: var(--everforest-blue);
+}
+.border-everforest-yellow {
+  border-color: var(--everforest-yellow);
+}
 
 /* Accent backgrounds */
-.bg-everforest-red { background-color: var(--everforest-red); }
-.bg-everforest-orange { background-color: var(--everforest-orange); }
-.bg-everforest-yellow { background-color: var(--everforest-yellow); }
-.bg-everforest-green { background-color: var(--everforest-green); }
-.bg-everforest-aqua { background-color: var(--everforest-aqua); }
-.bg-everforest-blue { background-color: var(--everforest-blue); }
-.bg-everforest-purple { background-color: var(--everforest-purple); }
+.bg-everforest-red {
+  background-color: var(--everforest-red);
+}
+.bg-everforest-orange {
+  background-color: var(--everforest-orange);
+}
+.bg-everforest-yellow {
+  background-color: var(--everforest-yellow);
+}
+.bg-everforest-green {
+  background-color: var(--everforest-green);
+}
+.bg-everforest-aqua {
+  background-color: var(--everforest-aqua);
+}
+.bg-everforest-blue {
+  background-color: var(--everforest-blue);
+}
+.bg-everforest-purple {
+  background-color: var(--everforest-purple);
+}
 
 /* Interactive states */
 .everforest-button {
@@ -106,9 +163,8 @@
 }
 
 .everforest-input:focus {
-  outline: none;
+  outline: 2px solid var(--everforest-blue);
   border-color: var(--everforest-blue);
-  box-shadow: 0 0 0 2px var(--everforest-blue)25;
 }
 
 .everforest-input::placeholder {
@@ -121,8 +177,9 @@
   color: var(--everforest-fg);
   padding: 1rem;
   border-radius: 0.5rem;
-  font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+  font-family: "Fira Code", "JetBrains Mono", "Cascadia Code", monospace;
   overflow-x: auto;
+  white-space: pre;
 }
 
 .everforest-code-inline {
@@ -130,19 +187,36 @@
   color: var(--everforest-orange);
   padding: 0.125rem 0.25rem;
   border-radius: 0.25rem;
-  font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+  font-family: "Fira Code", "JetBrains Mono", "Cascadia Code", monospace;
   font-size: 0.875em;
 }
 
 /* Syntax highlighting for code */
-.everforest-code .keyword { color: var(--everforest-red); }
-.everforest-code .string { color: var(--everforest-green); }
-.everforest-code .number { color: var(--everforest-purple); }
-.everforest-code .comment { color: var(--everforest-gray2); font-style: italic; }
-.everforest-code .function { color: var(--everforest-blue); }
-.everforest-code .operator { color: var(--everforest-orange); }
-.everforest-code .type { color: var(--everforest-yellow); }
-.everforest-code .variable { color: var(--everforest-fg); }
+.everforest-code .keyword {
+  color: var(--everforest-red);
+}
+.everforest-code .string {
+  color: var(--everforest-aqua);
+}
+.everforest-code .number {
+  color: var(--everforest-purple);
+}
+.everforest-code .comment {
+  color: var(--everforest-gray2);
+  font-style: italic;
+}
+.everforest-code .function {
+  color: var(--everforest-green);
+}
+.everforest-code .operator {
+  color: var(--everforest-orange);
+}
+.everforest-code .type {
+  color: var(--everforest-yellow);
+}
+.everforest-code .variable {
+  color: var(--everforest-fg);
+}
 
 /* Alert/notification styles */
 .everforest-alert {
@@ -153,44 +227,44 @@
 }
 
 .everforest-alert.info {
-  background-color: var(--everforest-blue)15;
+  background-color: var(--everforest-bg-blue);
   border-left-color: var(--everforest-blue);
   color: var(--everforest-fg);
 }
 
 .everforest-alert.success {
-  background-color: var(--everforest-green)15;
+  background-color: var(--everforest-bg-green);
   border-left-color: var(--everforest-green);
   color: var(--everforest-fg);
 }
 
 .everforest-alert.warning {
-  background-color: var(--everforest-yellow)15;
+  background-color: var(--everforest-bg-yellow);
   border-left-color: var(--everforest-yellow);
   color: var(--everforest-fg);
 }
 
 .everforest-alert.error {
-  background-color: var(--everforest-red)15;
+  background-color: var(--everforest-bg-red);
   border-left-color: var(--everforest-red);
   color: var(--everforest-fg);
 }
 
 /* Links */
-.everforest a {
+.everforest a:not(.everforest-button) {
   color: var(--everforest-blue);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.everforest a:hover {
+.everforest a:not(.everforest-button):hover {
   color: var(--everforest-aqua);
   text-decoration: underline;
 }
 
 /* Selection */
 .everforest ::selection {
-  background-color: var(--everforest-bg2);
+  background-color: var(--everforest-bg-selection);
   color: var(--everforest-fg);
 }
 
@@ -211,13 +285,4 @@
 
 .everforest ::-webkit-scrollbar-thumb:hover {
   background: var(--everforest-gray3);
-}
-
-/* Media query for light/dark mode preference */
-@media (prefers-color-scheme: light) {
-  /* Light mode overrides would go here if needed */
-}
-
-@media (prefers-color-scheme: dark) {
-  /* Dark mode overrides would go here if needed */
 }

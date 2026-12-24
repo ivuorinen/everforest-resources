@@ -1,0 +1,33 @@
+# Everforest dark-medium theme for fish
+# Generated from template - do not edit manually
+# preferred_background: 2d353b
+
+fish_color_normal d3c6aa
+fish_color_command a7c080
+fish_color_keyword e67e80
+fish_color_quote 83c092
+fish_color_redirection e69875
+fish_color_end e69875
+fish_color_error e67e80
+fish_color_param d3c6aa
+fish_color_option dbbc7f
+fish_color_comment 859289
+fish_color_selection --background=543a48
+fish_color_search_match --background=543a48
+fish_color_history_current --bold
+fish_color_operator e69875
+fish_color_escape d699b6
+fish_color_autosuggestion 7a8478
+fish_color_valid_path --underline
+fish_color_cancel --reverse
+fish_color_cwd 7fbbb3
+fish_color_cwd_root e67e80
+fish_color_user a7c080
+fish_color_host 7fbbb3
+fish_color_host_remote dbbc7f
+fish_color_status e67e80
+fish_pager_color_progress 9da9a0
+fish_pager_color_prefix 7fbbb3
+fish_pager_color_completion d3c6aa
+fish_pager_color_description 859289
+fish_pager_color_selected_background --background=543a48

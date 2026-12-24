@@ -1,6 +1,13 @@
-# Everforest colors for jq
+# Everforest {{variant}} theme for jq
 # Generated from template - do not edit manually
-# Source this in your shell configuration
 
-# JQ color settings
-export JQ_COLORS="{{ansi_bright_black}}:{{ansi_red}}:{{ansi_green}}:{{ansi_yellow}}:{{ansi_blue}}:{{ansi_purple}}:{{ansi_aqua}}:{{ansi_white}}"
+# null:false:true:numbers:strings:arrays:objects:object keys
+case "$(jq --version)" in
+  # These fail on 24-bit colors, so they use the colors of the terminal
+  jq-1.[0-7] | jq-1.[0-7][.-]*)
+    JQ_COLORS="0;35:0;35:0;35:0;35:0;32:0;37:0;37:0;34" ;;
+  *)
+    JQ_COLORS="{{purple|sgr}}:{{purple|sgr}}:{{purple|sgr}}:\
+{{purple|sgr}}:{{green|sgr}}:{{fg|sgr}}:{{fg|sgr}}:{{blue|sgr}}" ;;
+esac
+export JQ_COLORS

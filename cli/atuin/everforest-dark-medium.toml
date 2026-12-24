@@ -1,0 +1,16 @@
+# Everforest dark-medium theme for Atuin
+# Generated from template - do not edit manually
+
+[theme]
+name = "everforest-dark-medium"
+
+[colors]
+AlertInfo = "#7fbbb3"
+AlertWarn = "#dbbc7f"
+AlertError = "#e67e80"
+Annotation = "#859289"
+Base = "#d3c6aa"
+Guidance = "#859289"
+Important = "#a7c080"
+Title = "#e69875"
+Muted = "#7a8478"

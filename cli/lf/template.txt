@@ -1,12 +1,18 @@
-# Everforest colors for lf file manager
+# Everforest {{variant}} theme for lf
 # Generated from template - do not edit manually
 
-# Use the same color scheme as LS_COLORS
-set color256 true
-set icons true
+# File names keep the colors of LS_COLORS if that is set
 
-# Colors based on file types (using ANSI codes)
-map <c-r> :source ~/.config/lf/lfrc
-
-# Set colors using environment variable
-$export LF_COLORS="di={{ansi_blue}}:fi={{ansi_white}}:ln={{ansi_aqua}}:pi={{ansi_yellow}}:so={{ansi_purple}}:bd={{ansi_yellow}};{{ansi_black}}:cd={{ansi_yellow}};{{ansi_black}}:or={{ansi_red}};{{ansi_black}}:mi={{ansi_red}};{{ansi_black}}:su={{ansi_white}};{{ansi_red}}:sg={{ansi_white}};{{ansi_yellow}}:ca={{ansi_white}};{{ansi_red}}:tw={{ansi_white}};{{ansi_blue}}:ow={{ansi_white}};{{ansi_blue}}:st={{ansi_white}};{{ansi_blue}}:ex={{ansi_green}}"
+ln 01;{{aqua|sgr}}
+or 01;{{red|sgr}}
+tw {{bg|sgr}};{{green|sgrbg}}
+ow {{blue|sgr}};{{bg_green|sgrbg}}
+st {{fg|sgr}};{{bg_blue|sgrbg}}
+di 01;{{blue|sgr}}
+pi {{yellow|sgr}}
+so 01;{{purple|sgr}}
+bd 01;{{yellow|sgr}}
+cd 01;{{yellow|sgr}}
+su {{bg|sgr}};{{red|sgrbg}}
+sg {{bg|sgr}};{{yellow|sgrbg}}
+ex 01;{{green|sgr}}

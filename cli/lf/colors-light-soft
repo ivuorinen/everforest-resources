@@ -1,12 +1,18 @@
-# Everforest light-soft theme for lf file manager
+# Everforest light-soft theme for lf
 # Generated from template - do not edit manually
 
-# Use the same color scheme as LS_COLORS
-set color256 true
-set icons true
+# File names keep the colors of LS_COLORS if that is set
 
-# Colors based on file types (using ANSI codes)
-map <c-r> :source ~/.config/lf/lfrc
-
-# Set colors using environment variable
-$export LF_COLORS="di=4:fi=7:ln=6:pi=3:so=5:bd=3;0:cd=3;0:or=1;0:mi=1;0:su=7;1:sg=7;3:ca=7;1:tw=7;4:ow=7;4:st=7;4:ex=2"
+ln 01;38;2;53;167;124
+or 01;38;2;248;85;82
+tw 38;2;243;234;211;48;2;141;161;1
+ow 38;2;58;148;197;48;2;229;230;197
+st 38;2;92;106;114;48;2;225;231;221
+di 01;38;2;58;148;197
+pi 38;2;223;160;0
+so 01;38;2;223;105;186
+bd 01;38;2;223;160;0
+cd 01;38;2;223;160;0
+su 38;2;243;234;211;48;2;248;85;82
+sg 38;2;243;234;211;48;2;223;160;0
+ex 01;38;2;141;161;1

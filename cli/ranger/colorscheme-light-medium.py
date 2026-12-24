@@ -1,6 +1,7 @@
 # Everforest light-medium theme for Ranger
 # Generated from template - do not edit manually
-# Place this file in ~/.config/ranger/colorschemes/
+
+# ranger only knows the colors of the terminal, by name
 
 from __future__ import (absolute_import, division, print_function)
 

@@ -1,12 +1,18 @@
-# Everforest dark-medium theme for lf file manager
+# Everforest dark-medium theme for lf
 # Generated from template - do not edit manually
 
-# Use the same color scheme as LS_COLORS
-set color256 true
-set icons true
+# File names keep the colors of LS_COLORS if that is set
 
-# Colors based on file types (using ANSI codes)
-map <c-r> :source ~/.config/lf/lfrc
-
-# Set colors using environment variable
-$export LF_COLORS="di=4:fi=7:ln=6:pi=3:so=5:bd=3;0:cd=3;0:or=1;0:mi=1;0:su=7;1:sg=7;3:ca=7;1:tw=7;4:ow=7;4:st=7;4:ex=2"
+ln 01;38;2;131;192;146
+or 01;38;2;230;126;128
+tw 38;2;45;53;59;48;2;167;192;128
+ow 38;2;127;187;179;48;2;66;80;71
+st 38;2;211;198;170;48;2;58;81;93
+di 01;38;2;127;187;179
+pi 38;2;219;188;127
+so 01;38;2;214;153;182
+bd 01;38;2;219;188;127
+cd 01;38;2;219;188;127
+su 38;2;45;53;59;48;2;230;126;128
+sg 38;2;45;53;59;48;2;219;188;127
+ex 01;38;2;167;192;128

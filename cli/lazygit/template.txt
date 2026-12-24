@@ -1,27 +1,30 @@
-# Everforest theme for LazyGit
+# Everforest {{variant}} theme for LazyGit
 # Generated from template - do not edit manually
 
 gui:
   theme:
-    lightTheme: false
     activeBorderColor:
-      - '{{blue}}'
+      - '{{green}}'
       - bold
     inactiveBorderColor:
-      - '{{gray2}}'
+      - '{{gray1}}'
     searchingActiveBorderColor:
       - '{{yellow}}'
       - bold
     optionsTextColor:
-      - '{{aqua}}'
+      - '{{blue}}'
     selectedLineBgColor:
-      - '{{bg1}}'
-    selectedRangeBgColor:
+      - '{{bg_visual}}'
+    inactiveViewSelectedLineBgColor:
       - '{{bg2}}'
-    cherryPickedCommitBgColor:
-      - '{{purple}}'
     cherryPickedCommitFgColor:
-      - '{{fg}}'
+      - '{{purple}}'
+    cherryPickedCommitBgColor:
+      - '{{bg_purple}}'
+    markedBaseCommitFgColor:
+      - '{{yellow}}'
+    markedBaseCommitBgColor:
+      - '{{bg_yellow}}'
     unstagedChangesColor:
       - '{{red}}'
     defaultFgColor:

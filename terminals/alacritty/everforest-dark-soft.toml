@@ -1,0 +1,68 @@
+# Everforest dark-soft theme for Alacritty
+# Generated from template - do not edit manually
+
+[colors.primary]
+background = "#333c43"
+foreground = "#d3c6aa"
+dim_foreground = "#859289"
+bright_foreground = "#d3c6aa"
+
+[colors.cursor]
+text = "#333c43"
+cursor = "#d3c6aa"
+
+[colors.vi_mode_cursor]
+text = "#333c43"
+cursor = "#d3c6aa"
+
+[colors.selection]
+text = "CellForeground"
+background = "#5c3f4f"
+
+[colors.search.matches]
+foreground = "#333c43"
+background = "#a7c080"
+
+[colors.search.focused_match]
+foreground = "#333c43"
+background = "#e67e80"
+
+[colors.hints.start]
+foreground = "#333c43"
+background = "#dbbc7f"
+
+[colors.hints.end]
+foreground = "#333c43"
+background = "#e69875"
+
+[colors.footer_bar]
+foreground = "#d3c6aa"
+background = "#434f55"
+
+[colors.normal]
+black = "#4d5960"
+red = "#e67e80"
+green = "#a7c080"
+yellow = "#dbbc7f"
+blue = "#7fbbb3"
+magenta = "#d699b6"
+cyan = "#83c092"
+white = "#d3c6aa"
+
+[colors.bright]
+black = "#859289"
+red = "#e67e80"
+green = "#a7c080"
+yellow = "#dbbc7f"
+blue = "#7fbbb3"
+magenta = "#d699b6"
+cyan = "#83c092"
+white = "#d3c6aa"
+
+[[colors.indexed_colors]]
+index = 16
+color = "#e69875"
+
+[[colors.indexed_colors]]
+index = 17
+color = "#e67e80"

@@ -1,119 +1,67 @@
 #!/usr/bin/env node
 
 /**
- * Everforest Resources Validation Script
- *
- * Validates that all generated files are consistent and follow the spec.
- * Ensures no raw hex values in CLI configs (ANSI only).
- * Validates that all required variants are present.
+ * Checks the rules of AGENTS.md that can be read from the files: the palette
+ * holds only colors, every variant exists and is up to date, templates take
+ * their colors from the palette, and the documentation has no fenced blocks.
+ * It does not check that a tool accepts its theme; verify.sh does that.
  */
 
-import fs from 'node:fs/promises';
+import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { ansiOnlyTools, exists, read, render, targets, variants } from './themes.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const rootDir = path.resolve(__dirname, '..');
+const hexColor = /#[0-9a-f]{6}\b/i;
+const errors = [];
 
-class EverforestValidator {
-  constructor() {
-    this.errors = [];
-    this.warnings = [];
-  }
-
-  async validate() {
-    console.log('🔍 Starting Everforest validation...');
-
-    await this.validatePalette();
-    await this.validateFileStructure();
-    await this.validateNoRawHex();
-    await this.validateVariants();
-
-    this.reportResults();
-  }
-
-  async validatePalette() {
-    try {
-      const paletteData = await fs.readFile(
-        path.join(rootDir, 'palettes/everforest.json'),
-        'utf-8'
-      );
-      const palette = JSON.parse(paletteData);
-
-      // Validate structure
-      if (!palette.variants || !palette.accents || !palette.grays) {
-        this.errors.push('Palette missing required sections: variants, accents, grays');
+const palette = JSON.parse(read('palettes/everforest.json'));
+for (const mode of ['dark', 'light']) {
+  const sections = {
+    ...palette.variants[mode],
+    accents: palette.accents[mode],
+    grays: palette.grays[mode],
+  };
+  for (const [section, colors] of Object.entries(sections)) {
+    for (const [name, color] of Object.entries(colors)) {
+      if (!/^#[0-9a-f]{6}$/.test(color)) {
+        errors.push(
+          `palettes/everforest.json: ${mode} ${section} ${name} is not a color: ${color}`
+        );
       }
-
-      console.log('✅ Palette structure valid');
-    } catch (error) {
-      this.errors.push(`Palette validation failed: ${error.message}`);
-    }
-  }
-
-  async validateFileStructure() {
-    // Validate that required directories exist
-    const requiredDirs = [
-      'palettes',
-      'scripts',
-      'terminals',
-      'cli',
-      'editors',
-      'web',
-      'docs',
-      'verify',
-    ];
-
-    for (const dir of requiredDirs) {
-      try {
-        await fs.access(path.join(rootDir, dir));
-        console.log(`✅ Directory ${dir} exists`);
-      } catch (_error) {
-        this.warnings.push(`Directory ${dir} missing - will be created during generation`);
-      }
-    }
-  }
-
-  async validateNoRawHex() {
-    // This will be implemented to scan CLI configs for raw hex values
-    console.log('🔍 Checking for raw hex values in CLI configs...');
-    // Placeholder - will scan generated CLI files for hex patterns
-  }
-
-  async validateVariants() {
-    // Validate that all 6 variants are present for each tool
-    const _variants = ['dark', 'light'];
-    const _contrasts = ['hard', 'medium', 'soft'];
-
-    console.log('🔍 Validating theme variants...');
-    // Placeholder - will check that all variants exist
-  }
-
-  reportResults() {
-    console.log('\n📊 Validation Results:');
-
-    if (this.errors.length > 0) {
-      console.log('\n❌ Errors:');
-      this.errors.forEach(error => console.log(`  - ${error}`));
-    }
-
-    if (this.warnings.length > 0) {
-      console.log('\n⚠️  Warnings:');
-      this.warnings.forEach(warning => console.log(`  - ${warning}`));
-    }
-
-    if (this.errors.length === 0) {
-      console.log('\n✅ Validation passed!');
-    } else {
-      console.log('\n❌ Validation failed!');
-      process.exit(1);
     }
   }
 }
 
-// Main execution
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const validator = new EverforestValidator();
-  await validator.validate();
+for (const [template, output] of targets) {
+  if (hexColor.test(read(template))) {
+    errors.push(`${template}: contains a hex color; use a placeholder`);
+  }
+  for (const variant of variants) {
+    const file = output.replace('*', variant);
+    const expected = render(template, variant);
+    if (!exists(file)) {
+      errors.push(`${file}: missing; run npm run generate`);
+    } else if (read(file) !== expected) {
+      errors.push(`${file}: differs from its template; run npm run generate`);
+    }
+    if (ansiOnlyTools.includes(template.split('/')[1]) && hexColor.test(expected)) {
+      errors.push(`${template}: this tool does not support hex colors`);
+    }
+  }
 }
+
+const root = path.resolve(import.meta.dirname, '..');
+for (const file of fs.globSync(['*.md', '{cli,docs,editors,terminals,web}/**/*.md'], {
+  cwd: root,
+  exclude: ['docs/audit/**'],
+})) {
+  if (/^\s*```/m.test(read(file))) {
+    errors.push(`${file}: contains a fenced code block; indent it instead`);
+  }
+}
+
+if (errors.length > 0) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log(`Validated ${targets.length * variants.length} theme files`);

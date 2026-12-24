@@ -1,20 +1,22 @@
 # Everforest light-soft theme for Starship
 # Generated from template - do not edit manually
 
+# The symbols need a Nerd Font
+
 format = """
-[](#e9e1cc)\
+[\uE0B6](#eae4ca)\
 $username\
-[](bg:#e4dfc8 fg:#e9e1cc)\
+[\uE0B0](bg:#e5dfc5 fg:#eae4ca)\
 $directory\
-[](fg:#e4dfc8 bg:#f0e5cf)\
+[\uE0B0](fg:#e5dfc5 bg:#f3ead3)\
 $git_branch\
 $git_status\
-[](fg:#f0e5cf bg:#e9e1cc)\
+[\uE0B0](fg:#f3ead3 bg:#eae4ca)\
 $nodejs\
 $rust\
 $golang\
 $php\
-[](fg:#e9e1cc)\
+[\uE0B4](#eae4ca)\
 """
 
 # Disable the blank line at the start of the prompt
@@ -22,42 +24,42 @@ add_newline = false
 
 [username]
 show_always = true
-style_user = "bg:#e9e1cc fg:#5c6a72"
-style_root = "bg:#e9e1cc fg:#e67e80"
+style_user = "bg:#eae4ca fg:#5c6a72"
+style_root = "bg:#eae4ca fg:#f85552"
 format = '[$user ]($style)'
 disabled = false
 
 [directory]
-style = "bg:#e4dfc8 fg:#7fbbb3"
+style = "bg:#e5dfc5 fg:#3a94c5"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
 [git_branch]
-symbol = ""
-style = "bg:#f0e5cf fg:#a7c080"
+symbol = "\uE0A0"
+style = "bg:#f3ead3 fg:#8da101"
 format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "bg:#f0e5cf fg:#e67e80"
+style = "bg:#f3ead3 fg:#f85552"
 format = '[$all_status$ahead_behind ]($style)'
 
 [nodejs]
-symbol = ""
-style = "bg:#e9e1cc fg:#dbbc7f"
+symbol = "\uE718"
+style = "bg:#eae4ca fg:#dfa000"
 format = '[ $symbol ($version) ]($style)'
 
 [rust]
-symbol = ""
-style = "bg:#e9e1cc fg:#e69875"
+symbol = "\uE7A8"
+style = "bg:#eae4ca fg:#f57d26"
 format = '[ $symbol ($version) ]($style)'
 
 [golang]
-symbol = ""
-style = "bg:#e9e1cc fg:#83c092"
+symbol = "\uE627"
+style = "bg:#eae4ca fg:#35a77c"
 format = '[ $symbol ($version) ]($style)'
 
 [php]
-symbol = ""
-style = "bg:#e9e1cc fg:#d699b6"
+symbol = "\uE73D"
+style = "bg:#eae4ca fg:#df69ba"
 format = '[ $symbol ($version) ]($style)'

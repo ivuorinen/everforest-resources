@@ -1,0 +1,68 @@
+# Everforest {{variant}} theme for Alacritty
+# Generated from template - do not edit manually
+
+[colors.primary]
+background = "{{bg}}"
+foreground = "{{fg}}"
+dim_foreground = "{{gray2}}"
+bright_foreground = "{{fg}}"
+
+[colors.cursor]
+text = "{{bg}}"
+cursor = "{{fg}}"
+
+[colors.vi_mode_cursor]
+text = "{{bg}}"
+cursor = "{{fg}}"
+
+[colors.selection]
+text = "CellForeground"
+background = "{{bg_visual}}"
+
+[colors.search.matches]
+foreground = "{{bg}}"
+background = "{{green}}"
+
+[colors.search.focused_match]
+foreground = "{{bg}}"
+background = "{{red}}"
+
+[colors.hints.start]
+foreground = "{{bg}}"
+background = "{{yellow}}"
+
+[colors.hints.end]
+foreground = "{{bg}}"
+background = "{{orange}}"
+
+[colors.footer_bar]
+foreground = "{{fg}}"
+background = "{{bg2}}"
+
+[colors.normal]
+black = "{{black}}"
+red = "{{red}}"
+green = "{{green}}"
+yellow = "{{yellow}}"
+blue = "{{blue}}"
+magenta = "{{purple}}"
+cyan = "{{aqua}}"
+white = "{{white}}"
+
+[colors.bright]
+black = "{{gray2}}"
+red = "{{red}}"
+green = "{{green}}"
+yellow = "{{yellow}}"
+blue = "{{blue}}"
+magenta = "{{purple}}"
+cyan = "{{aqua}}"
+white = "{{white}}"
+
+[[colors.indexed_colors]]
+index = 16
+color = "{{orange}}"
+
+[[colors.indexed_colors]]
+index = 17
+color = "{{red}}"

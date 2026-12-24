@@ -1,31 +1,15 @@
-# Everforest theme for Neofetch
+# Everforest {{variant}} theme for Neofetch
 # Generated from template - do not edit manually
 
-# Color configuration
-colors=({{ansi_red}} {{ansi_green}} {{ansi_yellow}} {{ansi_blue}} {{ansi_purple}} {{ansi_aqua}})
+# Terminal colors by number: 1 red, 2 green, 3 yellow, 4 blue, 5 purple,
+# 6 aqua, 7 white, 8 bright black
 
-# Text Colors
-title_color="{{fg}}"
-at_color="{{gray2}}"
-underline_color="{{blue}}"
-subtitle_color="{{yellow}}"
+# Title, @, underline, subtitle, colon, info
+colors=(2 8 8 3 8 7)
+bold="on"
 
-# Info Colors
-info_color="{{fg}}"
-seperator_color="{{gray2}}"
+bar_color_elapsed=2
+bar_color_total=8
 
-# Progress bar colors
-bar_char_elapsed="█"
-bar_char_total="░"
-bar_color_elapsed="{{green}}"
-bar_color_total="{{gray2}}"
-
-# Logo colors
-distro_shorthand="on"
-ascii_distro="auto"
-ascii_colors=({{ansi_red}} {{ansi_green}} {{ansi_yellow}} {{ansi_blue}} {{ansi_purple}} {{ansi_aqua}})
+ascii_colors=(2 3 4 5 6 1)
 ascii_bold="on"
-
-# Image colors
-image_backend="ascii"
-image_source="auto"
