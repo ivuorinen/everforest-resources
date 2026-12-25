@@ -1,140 +1,103 @@
 # Contributing to Everforest Resources
 
-Thank you for your interest in contributing to Everforest Resources! This project follows a **generator-first** approach where all theme files are generated from canonical palette definitions.
+All theme files are generated from one palette and a template per tool.
 
-## Quick Start
+## Setup
 
     git clone https://github.com/ivuorinen/everforest-resources.git
     cd everforest-resources
     npm install
-    npm run generate
+    npx playwright install
 
-## Development Workflow
+`.nvmrc` names the Node.js version. `./verify.sh` needs Docker, or Podman with
+`ENGINE=podman`.
 
-### 1. Edit Only Source Files
+## Changing a theme
 
-**Critical Rule**: Only edit these files:
-- `palettes/everforest.json` or `palettes/everforest.yaml` - Canonical color definitions
-- `template.txt` files - Theme templates with color placeholders
+1. Edit the `template.*` file of the tool.
+2. Run `npm run generate`.
+3. Try the theme in the tool, or run `./verify.sh`.
+4. Commit the template together with the generated files.
 
-**Never edit generated files directly** - they will be overwritten by the generator.
+Files with a variant in their name are generated; a change in them is
+overwritten. The pre-commit hook rejects a commit that leaves generated files
+unstaged. It stages nothing itself.
 
-### 2. Template System
+`palettes/everforest.json` follows
+[upstream Everforest](https://github.com/sainnhe/everforest). Change it only
+when upstream changes.
 
-Templates use these placeholders:
-- `{{bg}}`, `{{bg1}}`, `{{bg2}}` - Background colors
-- `{{fg}}` - Foreground color
-- `{{red}}`, `{{orange}}`, `{{yellow}}`, `{{green}}`, `{{aqua}}`, `{{blue}}`, `{{purple}}` - Accent colors
-- `{{gray1}}`, `{{gray2}}`, `{{gray3}}` - Gray variations
+## Placeholders
 
-### 3. Generate and Test
+Colors, with `{{red}}` as the example:
 
-    npm run lint:fix     # Auto-fix linting issues
-    npm run generate     # Generate all theme files
-    npm run validate     # Validate outputs
-    npm run ci           # Full CI pipeline
+- `{{red}}`: hex with a number sign
+- `{{red|hex}}`: hex without it
+- `{{red|rgb}}`: decimal values, separated by commas
+- `{{red|sgr}}`: escape code parameters for text
+- `{{red|sgrbg}}`: escape code parameters for a background
 
-### 4. Installation Testing
+The names are:
 
-    ./install.sh --dry-run    # Preview installation
-    ./install.sh              # Install themes
+- `fg`, `red`, `orange`, `yellow`, `green`, `aqua`, `blue`, `purple`
+- `gray1`, `gray2`, `gray3`, from faint to strong
+- `bg_dim`, `bg`, `bg1`, `bg2`, `bg3`, `bg4`, `bg5`
+- `bg_visual`, `bg_red`, `bg_yellow`, `bg_green`, `bg_blue`, `bg_purple`
+- `statusline1`, `statusline2`, `statusline3`
+- `black` and `white`, the terminal colors; upstream swaps them in the light
+  variants
 
-## Adding New Tools
+Other values:
 
-### CLI Tools
+- `{{variant}}`: `dark-hard`
+- `{{mode}}`: `dark` or `light`
+- `{{title}}`: `Everforest Dark Hard`
+- `{{jetbrains_parent}}`: the built-in scheme that a JetBrains scheme extends
+- `{{ls_colors}}`: the value of `LS_COLORS`, made from
+  `cli/ls_colors/template.dircolors`
 
-1. Create new directory: `cli/newtool/`
-2. Add `template.txt` with color placeholders
-3. Update `scripts/generate-themes.mjs` to include the new tool
-4. Update `install.sh` to install the new tool's themes
-5. Test all 6 variants are generated correctly
+An unknown placeholder stops the generator.
 
-### Terminal Emulators
+## Adding a tool
 
-1. Create new directory: `terminals/newterminal/`
-2. Add `template.ext` (appropriate file extension)
-3. Update generator and installer
-4. Test with actual terminal application
+Follow section 5 of [AGENTS.md](AGENTS.md).
 
-### Editors
+## Checks
 
-1. Create new directory: `editors/neweditor/`
-2. Add appropriate template file
-3. Follow same pattern as existing editors
+    npm run lint         # Biome and EditorConfig
+    npm run validate     # Palette, templates and generated files
+    npm run test:unit    # Generator, validator, installer and git hook
+    npm run test:e2e     # Web demo in Chromium, Firefox and WebKit
+    npm run ci           # All of the above
+    ./verify.sh          # Command line tools, Kitty and Neovim
 
-## Code Quality
+The unit tests run the installer with a temporary home directory. To see what it
+would do in your own:
 
-### Linting and Formatting
+    ./install.sh --dry-run
 
-    npm run lint         # Check code quality
-    npm run lint:fix     # Auto-fix issues
-    npm run format       # Format all files
+These jobs run on a pull request:
 
-All code must pass Biome linting and formatting checks.
+- Lint Check
+- Validate Themes, with the unit tests
+- Test Web Components
+- Verify Installation Scripts, on Linux and macOS
+- Verify Themes in Their Tools
+- Security Scan
+- commitlint
 
-### Pre-commit Hooks
+## Commit messages
 
-The project uses Husky for:
-- **Commit message validation**: Must follow [Conventional Commits](https://conventionalcommits.org/)
-- **Pre-commit checks**: Linting and basic validation
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 
-Example commit messages:
     feat: add support for new terminal emulator
     fix: correct color mapping in dark variant
     docs: update installation instructions
 
-## CI/CD Pipeline
+## Help
 
-All PRs must pass:
-- **Lint**: Biome code quality checks
-- **Build**: Generator + validation
-- **Snapshots**: Playwright visual testing
-- **Commitlint**: Conventional commit format
-- **CLI Verify**: Installation testing
-
-## Architecture Principles
-
-1. **Generator-first**: All outputs derive from `palettes/everforest.(json|yaml)`
-2. **Template system**: Use placeholders, not hardcoded values
-3. **Variant completeness**: All tools must support 6 variants (dark/light × hard/medium/soft)
-4. **ANSI-only for CLI**: CLI tools use ANSI codes, not hex values
-5. **No manual edits**: Generated files must never be hand-edited
-
-## Project Structure
-
-    palettes/           # Canonical color definitions
-    scripts/            # Generator and validation scripts
-    terminals/          # Terminal emulator themes
-    cli/                # CLI tool configurations
-    editors/            # Code editor themes
-    web/                # CSS themes and web demo
-    docs/               # Documentation
-    install.sh          # Universal installer
-    verify/             # Container-based verification
-
-## Common Issues
-
-### Template Errors
-- Ensure all placeholders use double braces: `{{color}}`
-- Check template syntax matches target tool's format
-- Verify all 6 variants generate without errors
-
-### Color Mapping
-- CLI tools should use ANSI codes from palette
-- GUI applications can use hex values
-- Follow existing patterns for color assignments
-
-### Installation Issues
-- Always install to variant-specific paths
-- Never overwrite user configuration files
-- Provide manual activation instructions
-
-## Getting Help
-
-- **Issues**: [GitHub Issues](https://github.com/ivuorinen/everforest-resources/issues)
-- **Discussions**: Use GitHub Discussions for questions
-- **Documentation**: Check `docs/` directory and `CLAUDE.md`
+Open an [issue](https://github.com/ivuorinen/everforest-resources/issues).
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+Contributions are licensed under the MIT License of this project.

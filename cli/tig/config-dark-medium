@@ -1,40 +1,42 @@
 # Everforest dark-medium theme for tig
 # Generated from template - do not edit manually
 
-# Colors
-color default                   #d3c6aa      #2f383e
-color cursor                    #d3c6aa      #374247      bold
-color status                    #a7c080   #2f383e
-color delimiter                 #859289   #2f383e
-color date                      #83c092    #2f383e
-color mode                      #dbbc7f  #2f383e       bold
-color id                        #d699b6  #2f383e
-color overflow                  #e67e80     #2f383e
-color header                    #7fbbb3    #2f383e       bold
-color section                   #dbbc7f  #2f383e       bold
-color directory                 #7fbbb3    #2f383e
-color file                      #d3c6aa      #2f383e
-color grep.file                 #7fbbb3    #2f383e
-color file-size                 #d3c6aa      #2f383e
-color line-number               #859289   #2f383e
-color title-blur                #859289   #2f383e
-color title-focus               #859289   #2f383e       bold
+# tig only knows the colors of the terminal, by name
 
-# Diff colors
-color diff-header               #dbbc7f  #2f383e
-color diff-index                #7fbbb3    #2f383e
-color diff-chunk                #d699b6  #2f383e
-color diff-add                  #a7c080   #2f383e
-color diff-del                  #e67e80     #2f383e
-color diff-add-highlight        #a7c080   #374247      bold
-color diff-del-highlight        #e67e80     #374247      bold
-
-# Graph colors
-color graph-commit              #e67e80     #2f383e
-color tree.head                 #dbbc7f  #2f383e       bold
-color tree.main                 #7fbbb3    #2f383e       bold
-color tree.merge                #d699b6  #2f383e       bold
-
-# Help colors
-color help-group                #7fbbb3    #2f383e
-color help-action               #dbbc7f  #2f383e
+color default              white    default
+color cursor               black    green
+color cursor-blur          white    black
+color search-result        black    yellow
+color status               green    default
+color title-focus          black    green bold
+color title-blur           white    black
+color delimiter            magenta  default
+color header               yellow   default bold
+color section              yellow   default bold
+color line-number          cyan     default
+color id                   magenta  default
+color date                 cyan     default
+color author               yellow   default
+color mode                 yellow   default
+color overflow             red      default
+color directory            blue     default
+color file                 default  default
+color file-size            green    default
+color diff-header          yellow   default
+color diff-index           blue     default
+color diff-chunk           magenta  default
+color diff-add             green    default
+color diff-del             red      default
+color diff-add-highlight   black    green
+color diff-del-highlight   black    red
+color graph-commit         red      default
+color main-head            green    default bold
+color main-remote          blue     default
+color main-tracked         blue     default bold
+color main-tag             yellow   default bold
+color main-ref             cyan     default
+color stat-staged          green    default
+color stat-unstaged        yellow   default
+color stat-untracked       red      default
+color help-group           blue     default
+color help-action          yellow   default

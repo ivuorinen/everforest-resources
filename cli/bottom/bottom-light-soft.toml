@@ -1,47 +1,57 @@
-# Everforest light-soft theme
-# Place this in ~/.config/bottom/bottom.toml under [colors] section
+# Everforest light-soft theme for bottom
+# Generated from template - do not edit manually
 
-[colors]
-# Background colors
-table_header_color = "#5c6a72"
+[styles.cpu]
 all_entry_color = "#5c6a72"
-avg_entry_color = "#dbbc7f"
-cpu_entry_color = "#7fbbb3"
-memory_entry_color = "#a7c080"
-network_entry_color = "#d699b6"
-process_entry_color = "#83c092"
-temperature_entry_color = "#e67e80"
-disk_entry_color = "#e69875"
+avg_entry_color = "#f85552"
+cpu_core_colors = [
+  "#8da101",
+  "#dfa000",
+  "#35a77c",
+  "#3a94c5",
+  "#df69ba",
+  "#f57d26",
+]
 
-# Widget colors
-border_color = "#b3c0b0"
-highlighted_border_color = "#83c092"
-text_color = "#5c6a72"
-graph_color = "#7fbbb3"
-cursor_color = "#e69875"
-selected_text_color = "#f0e5cf"
-selected_bg_color = "#83c092"
-widget_title_color = "#5c6a72"
+[styles.temp_graph]
+temp_graph_color_styles = [
+  "#8da101",
+  "#dfa000",
+  "#35a77c",
+  "#3a94c5",
+  "#df69ba",
+  "#f57d26",
+]
 
-# High/medium/low colors for graphs
-high_battery_color = "#a7c080"
-medium_battery_color = "#dbbc7f"
-low_battery_color = "#e67e80"
+[styles.memory]
+ram_color = "#8da101"
+cache_color = "#f85552"
+swap_color = "#dfa000"
+arc_color = "#35a77c"
+gpu_colors = ["#df69ba", "#3a94c5", "#f57d26"]
 
-# CPU colors
-cpu_core_colors = ["#7fbbb3", "#83c092", "#d699b6", "#83c092", "#dbbc7f", "#e69875", "#a7c080", "#e67e80"]
+[styles.network]
+rx_color = "#8da101"
+tx_color = "#3a94c5"
+rx_total_color = "#35a77c"
+tx_total_color = "#df69ba"
 
-# RAM/Swap colors
-ram_color = "#a7c080"
-swap_color = "#e67e80"
-arc_color = "#dbbc7f"
-gpu_color = "#d699b6"
+[styles.battery]
+high_battery_color = "#8da101"
+medium_battery_color = "#dfa000"
+low_battery_color = "#f85552"
 
-# Network colors
-rx_color = "#a7c080"
-tx_color = "#e67e80"
-rx_total_color = "#7fbbb3"
-tx_total_color = "#e69875"
+[styles.tables]
+headers = { color = "#f57d26", bold = true }
 
-# Process colors
-disabled_text_color = "#b3c0b0"
+[styles.graphs]
+graph_color = "#a6b0a0"
+legend_text = { color = "#939f91" }
+
+[styles.widgets]
+border_color = "#d8d3ba"
+selected_border_color = "#8da101"
+widget_title = { color = "#5c6a72" }
+text = { color = "#5c6a72" }
+selected_text = { color = "#f3ead3", bg_color = "#93b259" }
+disabled_text = { color = "#a6b0a0" }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Everforest theme for Sublime Text -->
+<!-- Everforest {{variant}} theme for Sublime Text and bat -->
 <!-- Generated from template - do not edit manually -->
 <plist version="1.0">
 <dict>
   <key>name</key>
-  <string>Everforest</string>
+  <string>{{title}}</string>
   <key>settings</key>
   <array>
     <dict>
@@ -18,7 +18,7 @@
         <key>caret</key>
         <string>{{fg}}</string>
         <key>selection</key>
-        <string>{{bg2}}</string>
+        <string>{{bg_visual}}</string>
         <key>selectionForeground</key>
         <string>{{fg}}</string>
         <key>lineHighlight</key>
@@ -128,7 +128,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{orange}}</string>
+        <string>{{purple}}</string>
       </dict>
     </dict>
     <dict>
@@ -160,10 +160,8 @@
       <string>storage.type</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic</string>
         <key>foreground</key>
-        <string>{{blue}}</string>
+        <string>{{red}}</string>
       </dict>
     </dict>
     <dict>
@@ -179,15 +177,35 @@
     </dict>
     <dict>
       <key>name</key>
+      <string>Function name</string>
+      <key>scope</key>
+      <string>entity.name.function</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>{{green}}</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Operator</string>
+      <key>scope</key>
+      <string>keyword.operator, storage.modifier</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>{{orange}}</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
       <string>Inherited class</string>
       <key>scope</key>
       <string>entity.other.inherited-class</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic underline</string>
         <key>foreground</key>
-        <string>{{green}}</string>
+        <string>{{yellow}}</string>
       </dict>
     </dict>
     <dict>
@@ -197,10 +215,8 @@
       <string>variable.parameter - (variable.parameter.generic)</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic</string>
         <key>foreground</key>
-        <string>{{orange}}</string>
+        <string>{{fg}}</string>
       </dict>
     </dict>
     <dict>
@@ -213,7 +229,7 @@
         <key>fontStyle</key>
         <string>italic</string>
         <key>foreground</key>
-        <string>{{red}}</string>
+        <string>{{purple}}</string>
       </dict>
     </dict>
     <dict>
@@ -224,7 +240,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{red}}</string>
+        <string>{{orange}}</string>
       </dict>
     </dict>
     <dict>
@@ -235,7 +251,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{orange}}</string>
+        <string>{{green}}</string>
       </dict>
     </dict>
     <dict>
@@ -268,7 +284,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{purple}}</string>
+        <string>{{aqua}}</string>
       </dict>
     </dict>
     <dict>
@@ -278,10 +294,8 @@
       <string>support.type, support.class</string>
       <key>settings</key>
       <dict>
-        <key>fontStyle</key>
-        <string>italic</string>
         <key>foreground</key>
-        <string>{{blue}}</string>
+        <string>{{yellow}}</string>
       </dict>
     </dict>
     <dict>
@@ -373,7 +387,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{red}}</string>
+        <string>{{orange}}</string>
       </dict>
     </dict>
     <dict>
@@ -538,7 +552,7 @@
       <key>settings</key>
       <dict>
         <key>foreground</key>
-        <string>{{yellow}}</string>
+        <string>{{blue}}</string>
       </dict>
     </dict>
   </array>

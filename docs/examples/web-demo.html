@@ -60,7 +60,7 @@
             border-color: var(--everforest-blue);
         }
 
-        .theme-btn.active {
+        .theme-btn[aria-pressed="true"] {
             background: var(--everforest-blue);
             color: var(--everforest-bg);
             border-color: var(--everforest-blue);
@@ -80,9 +80,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
-            font-weight: bold;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            border: 1px solid var(--everforest-gray2);
+            font: bold 0.75rem sans-serif;
             cursor: pointer;
             transition: transform 0.2s ease;
         }
@@ -97,80 +96,53 @@
             line-height: 1.4;
         }
 
-        .stats {
-            display: flex;
-            gap: 2rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
+        a.everforest-button {
+            display: inline-block;
+            text-decoration: none;
         }
 
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--everforest-green);
-        }
-
-        .stat-label {
-            color: var(--everforest-gray2);
-            font-size: 0.9rem;
+        .field {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            margin: 0.25rem 0 1rem;
         }
     </style>
 </head>
 <body class="everforest">
-    <div class="container">
+    <main class="container">
         <header>
             <h1 class="text-everforest-green">🌲 Everforest Theme Showcase</h1>
-            <p class="text-everforest-gray2">A comprehensive theme system for developers</p>
-
-            <div class="stats">
-                <div class="stat">
-                    <div class="stat-number">240</div>
-                    <div class="stat-label">Generated Files</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">31</div>
-                    <div class="stat-label">Supported Tools</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">6</div>
-                    <div class="stat-label">Theme Variants</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">100%</div>
-                    <div class="stat-label">Generated</div>
-                </div>
-            </div>
+            <p>Everforest for terminals, editors, command line tools and the web</p>
         </header>
 
         <section>
             <h2 class="text-everforest-blue">Theme Variants</h2>
             <div class="theme-selector">
-                <button class="theme-btn active" data-theme="dark-medium">Dark Medium</button>
-                <button class="theme-btn" data-theme="dark-hard">Dark Hard</button>
-                <button class="theme-btn" data-theme="dark-soft">Dark Soft</button>
-                <button class="theme-btn" data-theme="light-medium">Light Medium</button>
-                <button class="theme-btn" data-theme="light-hard">Light Hard</button>
-                <button class="theme-btn" data-theme="light-soft">Light Soft</button>
+                <button type="button" class="theme-btn" data-theme="dark-medium" aria-pressed="true">Dark Medium</button>
+                <button type="button" class="theme-btn" data-theme="dark-hard" aria-pressed="false">Dark Hard</button>
+                <button type="button" class="theme-btn" data-theme="dark-soft" aria-pressed="false">Dark Soft</button>
+                <button type="button" class="theme-btn" data-theme="light-medium" aria-pressed="false">Light Medium</button>
+                <button type="button" class="theme-btn" data-theme="light-hard" aria-pressed="false">Light Hard</button>
+                <button type="button" class="theme-btn" data-theme="light-soft" aria-pressed="false">Light Soft</button>
             </div>
         </section>
 
         <section>
             <h2 class="text-everforest-yellow">Color Palette</h2>
+            <p>Select a color to copy its CSS variable.</p>
             <div class="color-palette">
-                <div class="color-swatch" style="background: var(--everforest-bg); color: var(--everforest-fg)">bg</div>
-                <div class="color-swatch" style="background: var(--everforest-fg); color: var(--everforest-bg)">fg</div>
-                <div class="color-swatch" style="background: var(--everforest-red); color: var(--everforest-bg)">red</div>
-                <div class="color-swatch" style="background: var(--everforest-orange); color: var(--everforest-bg)">orange</div>
-                <div class="color-swatch" style="background: var(--everforest-yellow); color: var(--everforest-bg)">yellow</div>
-                <div class="color-swatch" style="background: var(--everforest-green); color: var(--everforest-bg)">green</div>
-                <div class="color-swatch" style="background: var(--everforest-aqua); color: var(--everforest-bg)">aqua</div>
-                <div class="color-swatch" style="background: var(--everforest-blue); color: var(--everforest-bg)">blue</div>
-                <div class="color-swatch" style="background: var(--everforest-purple); color: var(--everforest-bg)">purple</div>
+                <button type="button" class="color-swatch" style="background: var(--everforest-bg); color: var(--everforest-fg)">bg</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-fg); color: var(--everforest-bg)">fg</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-red); color: var(--everforest-bg)">red</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-orange); color: var(--everforest-bg)">orange</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-yellow); color: var(--everforest-bg)">yellow</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-green); color: var(--everforest-bg)">green</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-aqua); color: var(--everforest-bg)">aqua</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-blue); color: var(--everforest-bg)">blue</button>
+                <button type="button" class="color-swatch" style="background: var(--everforest-purple); color: var(--everforest-bg)">purple</button>
             </div>
+            <p id="copy-status" role="status"></p>
         </section>
 
         <div class="grid">
@@ -183,19 +155,19 @@
                     <li>🪟 Windows Terminal</li>
                     <li>👻 Ghostty</li>
                 </ul>
-                <button class="everforest-button">View Configs</button>
+                <a class="everforest-button" href="https://github.com/ivuorinen/everforest-resources/tree/main/terminals">View Configs</a>
             </div>
 
             <div class="card">
                 <h3 class="text-everforest-green">Code Editors</h3>
                 <ul>
-                    <li>⚡ Neovim/Vim</li>
+                    <li>⚡ Neovim</li>
                     <li>📝 VS Code</li>
                     <li>🧠 JetBrains IDEs</li>
                     <li>⚡ Zed</li>
                     <li>🎨 Sublime Text</li>
                 </ul>
-                <button class="everforest-button">View Themes</button>
+                <a class="everforest-button" href="https://github.com/ivuorinen/everforest-resources/tree/main/editors">View Themes</a>
             </div>
 
             <div class="card">
@@ -207,9 +179,9 @@
                     <li>🌊 Delta</li>
                     <li>🗂️ eza/ls</li>
                     <li>🔎 ripgrep</li>
-                    <li>+ 20 more tools</li>
+                    <li>and more</li>
                 </ul>
-                <button class="everforest-button">View Tools</button>
+                <a class="everforest-button" href="https://github.com/ivuorinen/everforest-resources/tree/main/cli">View Tools</a>
             </div>
 
             <div class="card">
@@ -217,14 +189,14 @@
                 <p>Complete CSS framework with utilities and components.</p>
                 <div class="everforest-code-inline">var(--everforest-blue)</div>
                 <p>Ready-to-use color variables and utility classes.</p>
-                <button class="everforest-button">View CSS</button>
+                <a class="everforest-button" href="https://github.com/ivuorinen/everforest-resources/tree/main/web/css">View CSS</a>
             </div>
         </div>
 
         <section>
             <h2 class="text-everforest-purple">Syntax Highlighting Demo</h2>
             <div class="card">
-                <div class="everforest-code syntax-demo">
+                <pre class="everforest-code syntax-demo">
 <span class="comment">// Everforest syntax highlighting example</span>
 <span class="keyword">import</span> { useState, useEffect } <span class="keyword">from</span> <span class="string">'react'</span>;
 
@@ -238,10 +210,10 @@
   <span class="keyword">const</span> [<span class="variable">user</span>, <span class="variable">setUser</span>] = useState&lt;<span class="type">User</span> | <span class="keyword">null</span>&gt;(<span class="keyword">null</span>);
   <span class="keyword">const</span> [<span class="variable">loading</span>, <span class="variable">setLoading</span>] = useState(<span class="keyword">true</span>);
 
-  useEffect(() => {
+  useEffect(() =&gt; {
     <span class="function">fetchUser</span>(<span class="variable">userId</span>)
       .then(<span class="variable">setUser</span>)
-      .finally(() => <span class="function">setLoading</span>(<span class="keyword">false</span>));
+      .finally(() =&gt; <span class="function">setLoading</span>(<span class="keyword">false</span>));
   }, [<span class="variable">userId</span>]);
 
   <span class="keyword">return</span> (
@@ -249,8 +221,7 @@
       {<span class="variable">loading</span> ? <span class="string">'Loading...'</span> : <span class="variable">user</span>?.name}
     &lt;/<span class="keyword">div</span>&gt;
   );
-};
-                </div>
+};</pre>
             </div>
         </section>
 
@@ -258,14 +229,15 @@
             <h2 class="text-everforest-orange">Interactive Components</h2>
             <div class="grid">
                 <div class="card">
-                    <h4>Form Elements</h4>
-                    <input type="text" class="everforest-input" placeholder="Enter your name" style="width: 100%; margin-bottom: 1rem;">
-                    <button class="everforest-button">Primary Button</button>
-                    <button class="everforest-button secondary">Secondary</button>
+                    <h3>Form Elements</h3>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" class="everforest-input field" autocomplete="name">
+                    <button type="button" class="everforest-button">Primary Button</button>
+                    <button type="button" class="everforest-button secondary">Secondary</button>
                 </div>
 
                 <div class="card">
-                    <h4>Alerts</h4>
+                    <h3>Alerts</h3>
                     <div class="everforest-alert info">ℹ️ Information alert</div>
                     <div class="everforest-alert success">✅ Success message</div>
                     <div class="everforest-alert warning">⚠️ Warning notice</div>
@@ -273,39 +245,39 @@
                 </div>
             </div>
         </section>
+    </main>
 
-        <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--everforest-gray2); text-align: center;">
-            <p class="text-everforest-gray2">
-                Generated with ❤️ by the Everforest Theme System<br>
-                <a href="https://github.com/ivuorinen/everforest-resources" class="text-everforest-blue">View on GitHub</a>
-            </p>
-        </footer>
-    </div>
+    <footer class="container">
+        <a href="https://github.com/ivuorinen/everforest-resources" class="text-everforest-blue">View on GitHub</a>
+    </footer>
 
     <script>
-        // Theme switcher (demo only - would require actual CSS switching in real implementation)
-        document.querySelectorAll('.theme-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+        const stylesheet = document.querySelector('link[rel="stylesheet"]');
+        const themeButtons = document.querySelectorAll('[data-theme]');
+        const copyStatus = document.getElementById('copy-status');
 
-                // In a real implementation, you would load the corresponding CSS file
-                console.log(`Switching to theme: ${btn.dataset.theme}`);
+        for (const button of themeButtons) {
+            button.addEventListener('click', () => {
+                stylesheet.href = `../../web/css/everforest-${button.dataset.theme}.css`;
+                for (const other of themeButtons) {
+                    other.setAttribute('aria-pressed', String(other === button));
+                }
             });
-        });
+        }
 
-        // Color swatch click to copy
-        document.querySelectorAll('.color-swatch').forEach(swatch => {
-            swatch.addEventListener('click', () => {
-                const colorName = swatch.textContent;
-                const computedStyle = getComputedStyle(swatch);
-                const bgColor = computedStyle.backgroundColor;
-
-                navigator.clipboard.writeText(`var(--everforest-${colorName})`).then(() => {
-                    console.log(`Copied: var(--everforest-${colorName})`);
-                });
+        for (const swatch of document.querySelectorAll('.color-swatch')) {
+            swatch.addEventListener('click', async () => {
+                const variable = `var(--everforest-${swatch.textContent})`;
+                try {
+                    await navigator.clipboard.writeText(variable);
+                    copyStatus.textContent = `Copied ${variable}`;
+                } catch {
+                    // Browsers refuse access without permission, and on plain HTTP
+                    // there is no clipboard object at all.
+                    copyStatus.textContent = `Could not copy ${variable}`;
+                }
             });
-        });
+        }
     </script>
 </body>
 </html>

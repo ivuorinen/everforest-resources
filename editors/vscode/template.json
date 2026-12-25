@@ -1,19 +1,18 @@
 {
-  "name": "Everforest",
-  "displayName": "Everforest Theme",
-  "description": "Everforest color scheme for VS Code - Generated from template - do not edit manually",
-  "type": "dark",
+  "name": "{{title}}",
+  "type": "{{mode}}",
+  "semanticHighlighting": true,
   "colors": {
     "editor.background": "{{bg}}",
     "editor.foreground": "{{fg}}",
     "editorCursor.foreground": "{{fg}}",
     "editor.lineHighlightBackground": "{{bg1}}",
-    "editor.selectionBackground": "{{bg2}}",
+    "editor.selectionBackground": "{{bg_visual}}",
     "editor.selectionHighlightBackground": "{{bg1}}",
     "editor.wordHighlightBackground": "{{bg1}}",
     "editor.wordHighlightStrongBackground": "{{bg2}}",
-    "editor.findMatchBackground": "{{yellow}}",
-    "editor.findMatchHighlightBackground": "{{orange}}",
+    "editor.findMatchBackground": "{{orange}}40",
+    "editor.findMatchHighlightBackground": "{{green}}40",
     "editor.findRangeHighlightBackground": "{{bg1}}",
     "editor.hoverHighlightBackground": "{{bg1}}",
     "editorLink.activeForeground": "{{blue}}",
@@ -34,13 +33,13 @@
     "problemsWarningIcon.foreground": "{{yellow}}",
     "problemsInfoIcon.foreground": "{{blue}}",
     "editorGutter.background": "{{bg}}",
-    "editorLineNumber.foreground": "{{gray2}}",
-    "editorLineNumber.activeForeground": "{{yellow}}",
+    "editorLineNumber.foreground": "{{gray1}}",
+    "editorLineNumber.activeForeground": "{{gray3}}",
     "editorGutter.modifiedBackground": "{{blue}}",
     "editorGutter.addedBackground": "{{green}}",
     "editorGutter.deletedBackground": "{{red}}",
-    "diffEditor.insertedTextBackground": "{{green}}",
-    "diffEditor.removedTextBackground": "{{red}}",
+    "diffEditor.insertedTextBackground": "{{green}}30",
+    "diffEditor.removedTextBackground": "{{red}}30",
     "scrollbarSlider.background": "{{gray2}}",
     "scrollbarSlider.hoverBackground": "{{gray3}}",
     "scrollbarSlider.activeBackground": "{{blue}}",
@@ -54,16 +53,16 @@
     "debugExceptionWidget.background": "{{bg1}}",
     "debugExceptionWidget.border": "{{red}}",
     "editorMarkerNavigation.background": "{{bg1}}",
-    "editorMarkerNavigationError.background": "{{red}}",
-    "editorMarkerNavigationWarning.background": "{{yellow}}",
-    "editorMarkerNavigationInfo.background": "{{blue}}",
-    "merge.currentHeaderBackground": "{{green}}",
-    "merge.currentContentBackground": "{{green}}",
-    "merge.incomingHeaderBackground": "{{blue}}",
-    "merge.incomingContentBackground": "{{blue}}",
+    "editorMarkerNavigationError.background": "{{bg_red}}",
+    "editorMarkerNavigationWarning.background": "{{bg_yellow}}",
+    "editorMarkerNavigationInfo.background": "{{bg_blue}}",
+    "merge.currentHeaderBackground": "{{green}}40",
+    "merge.currentContentBackground": "{{green}}20",
+    "merge.incomingHeaderBackground": "{{blue}}40",
+    "merge.incomingContentBackground": "{{blue}}20",
     "merge.border": "{{gray2}}",
-    "merge.commonContentBackground": "{{gray2}}",
-    "merge.commonHeaderBackground": "{{gray2}}",
+    "merge.commonContentBackground": "{{gray2}}20",
+    "merge.commonHeaderBackground": "{{gray2}}40",
     "editorOverviewRuler.currentContentForeground": "{{green}}",
     "editorOverviewRuler.incomingContentForeground": "{{blue}}",
     "editorOverviewRuler.commonContentForeground": "{{gray2}}",
@@ -77,7 +76,7 @@
     "activityBar.foreground": "{{fg}}",
     "activityBar.inactiveForeground": "{{gray2}}",
     "activityBar.border": "{{gray2}}",
-    "activityBarBadge.background": "{{blue}}",
+    "activityBarBadge.background": "{{statusline1}}",
     "activityBarBadge.foreground": "{{bg}}",
     "sideBar.background": "{{bg1}}",
     "sideBar.foreground": "{{fg}}",
@@ -95,7 +94,7 @@
     "list.focusBackground": "{{bg2}}",
     "list.focusForeground": "{{fg}}",
     "list.highlightForeground": "{{blue}}",
-    "list.dropBackground": "{{blue}}",
+    "list.dropBackground": "{{blue}}40",
     "listFilterWidget.background": "{{bg2}}",
     "listFilterWidget.outline": "{{blue}}",
     "listFilterWidget.noMatchesOutline": "{{red}}",
@@ -103,13 +102,13 @@
     "statusBar.foreground": "{{fg}}",
     "statusBar.border": "{{gray2}}",
     "statusBar.debuggingBackground": "{{red}}",
-    "statusBar.debuggingForeground": "{{fg}}",
+    "statusBar.debuggingForeground": "{{bg}}",
     "statusBar.noFolderBackground": "{{purple}}",
-    "statusBar.noFolderForeground": "{{fg}}",
+    "statusBar.noFolderForeground": "{{bg}}",
     "statusBarItem.activeBackground": "{{bg2}}",
     "statusBarItem.hoverBackground": "{{bg2}}",
-    "statusBarItem.prominentBackground": "{{blue}}",
-    "statusBarItem.prominentHoverBackground": "{{blue}}",
+    "statusBarItem.prominentBackground": "{{bg_blue}}",
+    "statusBarItem.prominentHoverBackground": "{{bg_blue}}",
     "titleBar.activeBackground": "{{bg}}",
     "titleBar.activeForeground": "{{fg}}",
     "titleBar.inactiveBackground": "{{bg1}}",
@@ -123,12 +122,12 @@
     "menu.selectionBackground": "{{bg2}}",
     "menu.separatorBackground": "{{gray2}}",
     "menu.border": "{{gray2}}",
-    "button.background": "{{blue}}",
+    "button.background": "{{statusline1}}",
     "button.foreground": "{{bg}}",
-    "button.hoverBackground": "{{blue}}",
-    "button.secondaryBackground": "{{gray2}}",
+    "button.hoverBackground": "{{green}}",
+    "button.secondaryBackground": "{{bg3}}",
     "button.secondaryForeground": "{{fg}}",
-    "button.secondaryHoverBackground": "{{gray3}}",
+    "button.secondaryHoverBackground": "{{bg4}}",
     "checkbox.background": "{{bg2}}",
     "checkbox.foreground": "{{fg}}",
     "checkbox.border": "{{gray2}}",
@@ -140,14 +139,14 @@
     "input.border": "{{gray2}}",
     "input.placeholderForeground": "{{gray2}}",
     "inputOption.activeBorder": "{{blue}}",
-    "inputValidation.errorBackground": "{{red}}",
+    "inputValidation.errorBackground": "{{bg_red}}",
     "inputValidation.errorForeground": "{{fg}}",
     "inputValidation.errorBorder": "{{red}}",
-    "inputValidation.infoBackground": "{{blue}}",
+    "inputValidation.infoBackground": "{{bg_blue}}",
     "inputValidation.infoForeground": "{{fg}}",
     "inputValidation.infoBorder": "{{blue}}",
-    "inputValidation.warningBackground": "{{yellow}}",
-    "inputValidation.warningForeground": "{{bg}}",
+    "inputValidation.warningBackground": "{{bg_yellow}}",
+    "inputValidation.warningForeground": "{{fg}}",
     "inputValidation.warningBorder": "{{yellow}}",
     "focusBorder": "{{blue}}",
     "foreground": "{{fg}}",
@@ -158,13 +157,10 @@
     "icon.foreground": "{{fg}}",
     "progressBar.background": "{{blue}}",
     "badge.foreground": "{{bg}}",
-    "badge.background": "{{blue}}",
+    "badge.background": "{{statusline1}}",
     "scrollbar.shadow": "{{bg}}",
-    "scrollbarSlider.background": "{{gray2}}",
-    "scrollbarSlider.hoverBackground": "{{gray3}}",
-    "scrollbarSlider.activeBackground": "{{blue}}",
     "editorGroup.border": "{{gray2}}",
-    "editorGroup.dropBackground": "{{blue}}",
+    "editorGroup.dropBackground": "{{blue}}40",
     "editorGroupHeader.noTabsBackground": "{{bg}}",
     "editorGroupHeader.tabsBackground": "{{bg1}}",
     "editorGroupHeader.tabsBorder": "{{gray2}}",
@@ -199,21 +195,21 @@
     "terminal.foreground": "{{fg}}",
     "terminalCursor.background": "{{bg}}",
     "terminalCursor.foreground": "{{fg}}",
-    "terminal.ansiBlack": "{{bg}}",
+    "terminal.ansiBlack": "{{black}}",
     "terminal.ansiBlue": "{{blue}}",
-    "terminal.ansiBrightBlack": "{{gray1}}",
+    "terminal.ansiBrightBlack": "{{gray2}}",
     "terminal.ansiBrightBlue": "{{blue}}",
     "terminal.ansiBrightCyan": "{{aqua}}",
     "terminal.ansiBrightGreen": "{{green}}",
     "terminal.ansiBrightMagenta": "{{purple}}",
     "terminal.ansiBrightRed": "{{red}}",
-    "terminal.ansiBrightWhite": "{{fg}}",
+    "terminal.ansiBrightWhite": "{{white}}",
     "terminal.ansiBrightYellow": "{{yellow}}",
     "terminal.ansiCyan": "{{aqua}}",
     "terminal.ansiGreen": "{{green}}",
     "terminal.ansiMagenta": "{{purple}}",
     "terminal.ansiRed": "{{red}}",
-    "terminal.ansiWhite": "{{fg}}",
+    "terminal.ansiWhite": "{{white}}",
     "terminal.ansiYellow": "{{yellow}}",
     "terminal.selectionBackground": "{{bg2}}",
     "terminalCommandDecoration.defaultBackground": "{{gray2}}",
@@ -230,7 +226,10 @@
   "tokenColors": [
     {
       "name": "Comment",
-      "scope": ["comment", "punctuation.definition.comment"],
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
       "settings": {
         "fontStyle": "italic",
         "foreground": "{{gray2}}"
@@ -238,44 +237,77 @@
     },
     {
       "name": "Variables",
-      "scope": ["variable", "string constant.other.placeholder"],
+      "scope": [
+        "variable",
+        "string constant.other.placeholder"
+      ],
       "settings": {
         "foreground": "{{fg}}"
       }
     },
     {
       "name": "Colors",
-      "scope": ["constant.other.color"],
+      "scope": [
+        "constant.other.color"
+      ],
       "settings": {
         "foreground": "{{fg}}"
       }
     },
     {
       "name": "Invalid",
-      "scope": ["invalid", "invalid.illegal"],
+      "scope": [
+        "invalid",
+        "invalid.illegal"
+      ],
       "settings": {
         "foreground": "{{red}}"
       }
     },
     {
       "name": "Keyword, Storage",
-      "scope": ["keyword", "storage.type", "storage.modifier"],
+      "scope": [
+        "keyword",
+        "storage.type"
+      ],
       "settings": {
         "foreground": "{{red}}"
       }
     },
     {
+      "name": "Punctuation",
+      "scope": [
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "{{fg}}"
+      }
+    },
+    {
+      "name": "Delimiter",
+      "scope": [
+        "punctuation.separator",
+        "punctuation.terminator"
+      ],
+      "settings": {
+        "foreground": "{{gray2}}"
+      }
+    },
+    {
+      "name": "Tag delimiter",
+      "scope": [
+        "punctuation.definition.tag"
+      ],
+      "settings": {
+        "foreground": "{{green}}"
+      }
+    },
+    {
       "name": "Operator, Misc",
       "scope": [
-        "keyword.control",
-        "constant.other.color",
-        "punctuation",
-        "meta.tag",
-        "punctuation.definition.tag",
+        "keyword.operator",
+        "storage.modifier",
         "punctuation.separator.inheritance.php",
-        "punctuation.definition.tag.html",
-        "punctuation.definition.tag.begin.html",
-        "punctuation.definition.tag.end.html",
         "punctuation.section.embedded",
         "keyword.other.template",
         "keyword.other.substitution"
@@ -292,7 +324,7 @@
         "markup.deleted.git_gutter"
       ],
       "settings": {
-        "foreground": "{{red}}"
+        "foreground": "{{orange}}"
       }
     },
     {
@@ -310,29 +342,31 @@
     },
     {
       "name": "Block Level Variables",
-      "scope": ["meta.block variable.other"],
+      "scope": [
+        "meta.block variable.other"
+      ],
       "settings": {
         "foreground": "{{fg}}"
       }
     },
     {
       "name": "Other Variable, String Link",
-      "scope": ["support.other.variable", "string.other.link"],
+      "scope": [
+        "support.other.variable",
+        "string.other.link"
+      ],
       "settings": {
-        "foreground": "{{red}}"
+        "foreground": "{{fg}}"
       }
     },
     {
-      "name": "Number, Constant, Function Argument, Tag Attribute, Embedded",
+      "name": "Number, Constant",
       "scope": [
         "constant.numeric",
         "constant.language",
         "support.constant",
-        "constant.character",
         "constant.escape",
-        "variable.parameter",
-        "keyword.other.unit",
-        "keyword.other"
+        "keyword.other.unit"
       ],
       "settings": {
         "foreground": "{{purple}}"
@@ -371,9 +405,11 @@
     },
     {
       "name": "Entity Types",
-      "scope": ["support.type"],
+      "scope": [
+        "support.type"
+      ],
       "settings": {
-        "foreground": "{{aqua}}"
+        "foreground": "{{yellow}}"
       }
     },
     {
@@ -398,20 +434,24 @@
         "variable.other.class.js"
       ],
       "settings": {
-        "foreground": "{{red}}"
+        "foreground": "{{fg}}"
       }
     },
     {
       "name": "Language methods",
-      "scope": ["variable.language"],
+      "scope": [
+        "variable.language"
+      ],
       "settings": {
         "fontStyle": "italic",
-        "foreground": "{{red}}"
+        "foreground": "{{purple}}"
       }
     },
     {
       "name": "entity.name.method.js",
-      "scope": ["entity.name.method.js"],
+      "scope": [
+        "entity.name.method.js"
+      ],
       "settings": {
         "fontStyle": "italic",
         "foreground": "{{green}}"
@@ -429,9 +469,11 @@
     },
     {
       "name": "Attributes",
-      "scope": ["entity.other.attribute-name"],
+      "scope": [
+        "entity.other.attribute-name"
+      ],
       "settings": {
-        "foreground": "{{orange}}"
+        "foreground": "{{green}}"
       }
     },
     {
@@ -442,61 +484,79 @@
       ],
       "settings": {
         "fontStyle": "italic",
-        "foreground": "{{yellow}}"
+        "foreground": "{{green}}"
       }
     },
     {
       "name": "CSS Classes",
-      "scope": ["entity.other.attribute-name.class"],
+      "scope": [
+        "entity.other.attribute-name.class"
+      ],
       "settings": {
         "foreground": "{{yellow}}"
       }
     },
     {
       "name": "CSS ID's",
-      "scope": ["source.sass keyword.control"],
+      "scope": [
+        "source.sass keyword.control"
+      ],
       "settings": {
-        "foreground": "{{green}}"
+        "foreground": "{{red}}"
       }
     },
     {
       "name": "Inserted",
-      "scope": ["markup.inserted"],
+      "scope": [
+        "markup.inserted"
+      ],
       "settings": {
         "foreground": "{{green}}"
       }
     },
     {
       "name": "Deleted",
-      "scope": ["markup.deleted"],
+      "scope": [
+        "markup.deleted"
+      ],
       "settings": {
         "foreground": "{{red}}"
       }
     },
     {
       "name": "Changed",
-      "scope": ["markup.changed"],
+      "scope": [
+        "markup.changed"
+      ],
       "settings": {
-        "foreground": "{{purple}}"
+        "foreground": "{{blue}}"
       }
     },
     {
       "name": "Regular Expressions",
-      "scope": ["string.regexp"],
+      "scope": [
+        "string.regexp"
+      ],
       "settings": {
-        "foreground": "{{aqua}}"
+        "foreground": "{{green}}"
       }
     },
     {
       "name": "Escape Characters",
-      "scope": ["constant.character.escape"],
+      "scope": [
+        "constant.character.escape"
+      ],
       "settings": {
-        "foreground": "{{aqua}}"
+        "foreground": "{{green}}"
       }
     },
     {
       "name": "URL",
-      "scope": ["*url*", "*link*", "*uri*"],
+      "scope": [
+        "*url*",
+        "*link*",
+        "*uri*"
+      ],
       "settings": {
         "fontStyle": "underline"
       }
@@ -513,94 +573,19 @@
       }
     },
     {
-      "name": "ES7 Bind Operator",
+      "name": "Object key",
       "scope": [
         "source.js constant.other.object.key.js string.unquoted.label.js"
-      ],
-      "settings": {
-        "fontStyle": "italic",
-        "foreground": "{{red}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 0",
-      "scope": [
-        "source.json meta.structure.dictionary.json support.type.property-name.json"
       ],
       "settings": {
         "foreground": "{{blue}}"
       }
     },
     {
-      "name": "JSON Key - Level 1",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
+      "name": "JSON Key",
+      "scope": "support.type.property-name.json",
       "settings": {
-        "foreground": "{{yellow}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 2",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
-      "settings": {
-        "foreground": "{{orange}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 3",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
-      "settings": {
-        "foreground": "{{red}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 4",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
-      "settings": {
-        "foreground": "{{purple}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 5",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
-      "settings": {
-        "foreground": "{{green}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 6",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
-      "settings": {
-        "foreground": "{{aqua}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 7",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
-      "settings": {
-        "foreground": "{{purple}}"
-      }
-    },
-    {
-      "name": "JSON Key - Level 8",
-      "scope": [
-        "source.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json meta.structure.dictionary.value.json meta.structure.dictionary.json support.type.property-name.json"
-      ],
-      "settings": {
-        "foreground": "{{green}}"
+        "foreground": "{{blue}}"
       }
     },
     {
@@ -615,7 +600,9 @@
     },
     {
       "name": "Markdown - Markup Raw Inline",
-      "scope": ["text.html.markdown markup.inline.raw.markdown"],
+      "scope": [
+        "text.html.markdown markup.inline.raw.markdown"
+      ],
       "settings": {
         "foreground": "{{purple}}"
       }
@@ -637,12 +624,15 @@
         "markup.heading.markdown punctuation.definition.heading.markdown"
       ],
       "settings": {
-        "foreground": "{{green}}"
+        "foreground": "{{orange}}",
+        "fontStyle": "bold"
       }
     },
     {
       "name": "Markup - Italic",
-      "scope": ["markup.italic"],
+      "scope": [
+        "markup.italic"
+      ],
       "settings": {
         "fontStyle": "italic",
         "foreground": "{{red}}"
@@ -650,7 +640,10 @@
     },
     {
       "name": "Markup - Bold",
-      "scope": ["markup.bold", "markup.bold string"],
+      "scope": [
+        "markup.bold",
+        "markup.bold string"
+      ],
       "settings": {
         "fontStyle": "bold",
         "foreground": "{{red}}"
@@ -673,7 +666,9 @@
     },
     {
       "name": "Markup - Underline",
-      "scope": ["markup.underline"],
+      "scope": [
+        "markup.underline"
+      ],
       "settings": {
         "fontStyle": "underline",
         "foreground": "{{orange}}"
@@ -681,56 +676,72 @@
     },
     {
       "name": "Markdown - Blockquote",
-      "scope": ["markup.quote punctuation.definition.blockquote.markdown"],
+      "scope": [
+        "markup.quote punctuation.definition.blockquote.markdown"
+      ],
       "settings": {
         "foreground": "{{gray2}}"
       }
     },
     {
       "name": "Markup - Quote",
-      "scope": ["markup.quote"],
+      "scope": [
+        "markup.quote"
+      ],
       "settings": {
         "fontStyle": "italic"
       }
     },
     {
       "name": "Markdown - Link",
-      "scope": ["string.other.link.title.markdown"],
+      "scope": [
+        "string.other.link.title.markdown"
+      ],
       "settings": {
         "foreground": "{{blue}}"
       }
     },
     {
       "name": "Markdown - Link Description",
-      "scope": ["string.other.link.description.title.markdown"],
+      "scope": [
+        "string.other.link.description.title.markdown"
+      ],
       "settings": {
         "foreground": "{{purple}}"
       }
     },
     {
       "name": "Markdown - Link Anchor",
-      "scope": ["constant.other.reference.link.markdown"],
+      "scope": [
+        "constant.other.reference.link.markdown"
+      ],
       "settings": {
         "foreground": "{{yellow}}"
       }
     },
     {
       "name": "Markup - Raw Block",
-      "scope": ["markup.raw.block"],
+      "scope": [
+        "markup.raw.block"
+      ],
       "settings": {
         "foreground": "{{purple}}"
       }
     },
     {
       "name": "Markdown - Raw Block Fenced",
-      "scope": ["markup.raw.block.fenced.markdown"],
+      "scope": [
+        "markup.raw.block.fenced.markdown"
+      ],
       "settings": {
         "foreground": "{{fg}}"
       }
     },
     {
       "name": "Markdown - Fenced Bode Block",
-      "scope": ["punctuation.definition.fenced.markdown"],
+      "scope": [
+        "punctuation.definition.fenced.markdown"
+      ],
       "settings": {
         "foreground": "{{fg}}"
       }
@@ -748,14 +759,18 @@
     },
     {
       "name": "Markdown - Fenced Language",
-      "scope": ["variable.language.fenced.markdown"],
+      "scope": [
+        "variable.language.fenced.markdown"
+      ],
       "settings": {
         "foreground": "{{gray2}}"
       }
     },
     {
       "name": "Markdown - Separator",
-      "scope": ["meta.separator"],
+      "scope": [
+        "meta.separator"
+      ],
       "settings": {
         "fontStyle": "bold",
         "foreground": "{{gray2}}"
@@ -763,7 +778,9 @@
     },
     {
       "name": "Markup - Table",
-      "scope": ["markup.table"],
+      "scope": [
+        "markup.table"
+      ],
       "settings": {
         "foreground": "{{fg}}"
       }

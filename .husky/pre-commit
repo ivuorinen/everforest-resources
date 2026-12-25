@@ -1,4 +1,10 @@
-npm run lint:fix
-npm run generate
+npm run lint
 npm run validate
-git add .
+
+# Validation reads the working tree. A theme file that is not staged would be
+# missing from the commit, and staging it here could add unrelated work.
+if git status --porcelain --untracked-files=all |
+  grep -E '^.[^ ] .*(dark|light)-(hard|medium|soft)'; then
+  echo 'Stage the generated theme files above, or restore them, and commit again'
+  exit 1
+fi

@@ -1,9 +1,9 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noNonNullAssertion": "off",
         "useConst": "error",
@@ -48,7 +48,17 @@
     }
   },
   "files": {
-    "includes": ["scripts/**/*.mjs", "scripts/**/*.js", "*.json", "*.mjs", "*.js"],
+    "includes": [
+      "scripts/**/*.mjs",
+      "scripts/**/*.js",
+      "tests/**/*.mjs",
+      "tests/**/*.js",
+      "web/css/*.css",
+      "!web/css/template.css",
+      "*.json",
+      "*.mjs",
+      "*.js"
+    ],
     "ignoreUnknown": false
   }
 }

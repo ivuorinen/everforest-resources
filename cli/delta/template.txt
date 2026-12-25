@@ -1,22 +1,23 @@
-# Everforest theme for git-delta
+# Everforest {{variant}} theme for git-delta
 # Generated from template - do not edit manually
 
 [delta]
-    syntax-theme = none
-    file-style = bold
-    file-decoration-style = none
-    hunk-header-decoration-style = cyan box ul
-    line-numbers = true
-    line-numbers-left-style = cyan
-    line-numbers-right-style = cyan
-    line-numbers-minus-style = red
-    line-numbers-plus-style = green
-    line-numbers-zero-style = "{{gray2}}"
-    minus-style = syntax "{{red}}"
-    minus-emph-style = syntax "{{red}}"
-    plus-style = syntax "{{green}}"
-    plus-emph-style = syntax "{{green}}"
-    zero-style = syntax
-    blame-code-style = syntax
-    blame-format = "{author:<18} ({commit:>8}) {timestamp:^16} "
-    blame-palette = "{{gray1}}" "{{gray2}}" "{{gray3}}"
+  {{mode}} = true
+  syntax-theme = none
+  file-style = bold "{{green}}"
+  file-decoration-style = none
+  hunk-header-decoration-style = "{{gray1}}" box ul
+  line-numbers = true
+  line-numbers-left-style = "{{gray1}}"
+  line-numbers-right-style = "{{gray1}}"
+  line-numbers-minus-style = "{{red}}"
+  line-numbers-plus-style = "{{green}}"
+  line-numbers-zero-style = "{{gray1}}"
+  minus-style = "{{fg}}" "{{bg_red}}"
+  minus-emph-style = bold "{{red}}" "{{bg_red}}"
+  plus-style = "{{fg}}" "{{bg_green}}"
+  plus-emph-style = bold "{{green}}" "{{bg_green}}"
+  zero-style = "{{fg}}"
+  blame-code-style = "{{fg}}"
+  blame-format = "{author:<18} ({commit:>8}) {timestamp:^16} "
+  blame-palette = "{{bg}}" "{{bg1}}" "{{bg2}}"

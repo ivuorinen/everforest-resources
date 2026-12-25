@@ -1,247 +1,79 @@
-# Installation Guide
+# Installation
 
-This guide covers how to install and configure Everforest themes across different platforms and tools.
+## With the installer
 
-## Quick Installation
+    ./install.sh [OPTIONS] [CATEGORY]
 
-### All CLI Tools at Once
-```bash
-# Install CLI configurations to ~/.config (macOS/Linux)
-./install.sh cli
+The categories are `terminals`, `editors`, `cli`, `web` and `all`, the default.
+`./install.sh --help` lists the options. Examples:
 
-# Or manually copy specific tools:
-cp cli/starship/starship-dark-medium.toml ~/.config/starship.toml
-cp cli/alacritty/everforest-dark-medium.yml ~/.config/alacritty/themes/
-```
+    ./install.sh --dry-run                    # Change nothing, show the files
+    ./install.sh --variant light-medium cli   # One variant, command line tools
+    ./install.sh --force --backup             # Replace files, keep copies
 
-### Verify Installation
-```bash
-# Run verification script in container
-ENGINE=docker ./verify.sh
-```
+A tool is found when its command or its configuration directory exists. The
+installer:
 
-## Platform-Specific Installation
+- copies the themes into the theme directory of each tool, as separate files for
+  each variant
+- replaces Everforest themes of an earlier version
+- keeps any other file that has the same name, unless `--force` is given
+- does not activate a theme; it prints the setting for each tool it found
 
-### Terminal Emulators
+Before it replaces a file, `--backup` copies it to `~/.everforest-backup-*`.
 
-#### Alacritty
-```bash
-# Copy theme file
-cp terminals/alacritty/everforest-dark-medium.yml ~/.config/alacritty/themes/
+VS Code gets one extension with all six variants, also with `--variant`. It is
+only found by its command: `code`, `code-insiders` or `codium`. On macOS, "Shell
+Command: Install 'code' command in PATH" in VS Code adds it. Packing the
+extension needs `zip` or Python 3.
 
-# Add to alacritty.yml
-echo 'import = ["~/.config/alacritty/themes/everforest-dark-medium.yml"]' >> ~/.config/alacritty/alacritty.yml
-```
+Earlier versions installed `~/.config/fish/conf.d/everforest-*.fish`. Those
+files erased all fish colors at every start, so the installer removes them.
 
-#### Kitty
-```bash
-# Copy theme file
-cp terminals/kitty/everforest-dark-medium.conf ~/.config/kitty/themes/
+## By hand
 
-# Add to kitty.conf
-echo 'include ./themes/everforest-dark-medium.conf' >> ~/.config/kitty/kitty.conf
-```
+Copy the file of your variant from `terminals/`, `editors/` or `cli/`. The table
+at the top of `install.sh` lists where each file belongs and which setting
+activates it. For Alacritty, for example:
 
-#### WezTerm
-```lua
--- In ~/.config/wezterm/wezterm.lua
-local everforest = require('everforest-dark-medium')
-return {
-  colors = everforest.colors,
-}
-```
+    mkdir -p ~/.config/alacritty/themes
+    cp terminals/alacritty/everforest-dark-medium.toml \
+      ~/.config/alacritty/themes/
 
-#### Windows Terminal
-Add the theme to your Windows Terminal `settings.json`:
-```json
-{
-  "schemes": [
-    // Copy contents from terminals/windows-terminal/everforest-dark-medium.json
-  ]
-}
-```
+and in `~/.config/alacritty/alacritty.toml`:
 
-### Code Editors
+    [general]
+    import = ["~/.config/alacritty/themes/everforest-dark-medium.toml"]
 
-#### Neovim
-```lua
--- Copy theme file to ~/.config/nvim/lua/
-local everforest = require('everforest-dark-medium')
+In VS Code, run "Developer: Install Extension from Location..." and select the
+directory `editors/vscode`. Copying the files into `~/.vscode/extensions` does
+not work, because VS Code only loads extensions that it has registered.
 
--- Apply colors
-for group, colors in pairs(everforest.highlights) do
-  vim.api.nvim_set_hl(0, group, colors)
-end
-```
+In Neovim, `:colorscheme everforest-dark-medium` is enough. The
+`everforest_minimal` module selects the same themes from Lua:
 
-#### VS Code
-1. Copy `editors/vscode/everforest-theme-dark-medium.json` to your VS Code extensions folder
-2. Install as custom theme or use existing Everforest extension
+    require("everforest_minimal").setup({ variant = "dark", contrast = "hard" })
 
-#### JetBrains IDEs
-1. Go to Settings → Editor → Color Scheme
-2. Import `editors/jetbrains/everforest-dark-medium.xml`
-3. Apply the theme
+## Web
 
-#### Zed
-Copy theme to Zed themes directory:
-```bash
-cp editors/zed/everforest-dark-medium.json ~/.config/zed/themes/
-```
+Link one variant, or `everforest.css`, which follows the light or dark
+preference of the reader:
 
-#### Sublime Text
-1. Copy `editors/sublime/everforest-dark-medium.tmTheme` to Sublime Text packages folder
-2. Select theme from Preferences → Color Scheme
+    <link rel="stylesheet" href="everforest-dark-medium.css">
 
-### CLI Tools
+The stylesheets define variables such as `--everforest-bg` and
+`--everforest-green`, utility classes such as `text-everforest-green`, and
+components such as `everforest-button`.
 
-#### Shell Configuration
-```bash
-# Bash/Zsh
-source cli/zsh/everforest-dark-medium.zsh
+## Changing the variant
 
-# Fish
-source cli/fish/everforest-dark-medium.fish
-```
+Activate the other file. All variants are installed next to each other unless
+`--variant` was given.
 
-#### Git Configuration
-```bash
-# Delta (git diff)
-cat cli/delta/gitconfig-dark-medium.delta >> ~/.gitconfig
+## Removing the themes
 
-# Tig
-cp cli/tig/config-dark-medium ~/.config/tig/config
-```
+Undo the setting that activates the theme, then delete the files named
+`everforest-*`, `~/.config/nvim/lua/everforest_minimal.lua` and
+`~/.everforest-web`. For VS Code:
 
-#### File Managers
-```bash
-# Ranger
-cp cli/ranger/colorscheme-dark-medium.py ~/.config/ranger/colorschemes/everforest.py
-
-# lf
-cp cli/lf/colors-dark-medium ~/.config/lf/colors
-
-# Midnight Commander
-cp cli/mc/everforest-dark-medium.ini ~/.config/mc/skins/everforest.ini
-```
-
-#### System Monitoring
-```bash
-# htop
-cp cli/htop/htoprc-dark-medium ~/.config/htop/htoprc
-
-# btop
-cp cli/btop/everforest-dark-medium.theme ~/.config/btop/themes/everforest.theme
-
-# bottom
-cp cli/bottom/bottom-dark-medium.toml ~/.config/bottom/bottom.toml
-
-# glances
-cp cli/glances/glances-dark-medium.conf ~/.config/glances/glances.conf
-```
-
-#### Developer Tools
-```bash
-# Starship prompt
-cp cli/starship/starship-dark-medium.toml ~/.config/starship.toml
-
-# LazyGit
-cp cli/lazygit/config-dark-medium.yml ~/.config/lazygit/config.yml
-
-# GitUI
-cp cli/gitui/theme-dark-medium.ron ~/.config/gitui/theme.ron
-```
-
-### Web Development
-
-#### CSS Framework
-```html
-<!-- Include Everforest CSS in your project -->
-<link rel="stylesheet" href="web/css/everforest-dark-medium.css">
-
-<!-- Apply base theme -->
-<body class="everforest">
-  <div class="bg-everforest text-everforest">
-    <h1 class="text-everforest-green">Hello Everforest!</h1>
-    <button class="everforest-button">Click me</button>
-  </div>
-</body>
-```
-
-#### CSS Variables
-```css
-/* Use Everforest color variables */
-.my-component {
-  background: var(--everforest-bg);
-  color: var(--everforest-fg);
-  border: 1px solid var(--everforest-blue);
-}
-```
-
-## Theme Variants
-
-Choose from 6 variants:
-
-- **dark-hard**: Deepest contrast
-- **dark-medium**: Balanced dark theme (recommended)
-- **dark-soft**: Softer dark theme
-- **light-hard**: Highest contrast light theme
-- **light-medium**: Balanced light theme (recommended)
-- **light-soft**: Softest light theme
-
-## Environment Variables
-
-Set these in your shell configuration:
-
-```bash
-# LS_COLORS for file listings
-source cli/ls_colors/everforest-dark-medium.sh
-
-# FZF colors
-source cli/fzf/everforest-dark-medium.sh
-
-# Less pager colors
-source cli/less/lesskey-dark-medium
-
-# JQ colors
-source cli/jq/jq-colors-dark-medium.sh
-```
-
-## Troubleshooting
-
-### Colors Not Appearing
-- Ensure your terminal supports 24-bit color: `echo $COLORTERM` should show `truecolor`
-- Test with: `printf "\x1b[38;2;%d;%d;%dm%s\x1b[0m\n" 231 130 132 "Hello Everforest"`
-
-### Theme Not Loading
-- Check file permissions: `chmod 644 ~/.config/*/everforest*`
-- Verify file paths match your system configuration
-- Restart terminal/application after installation
-
-### Missing Dependencies
-- Some tools require restart after theme installation
-- Ensure configuration files are in the correct locations for your system
-- Check tool documentation for theme loading requirements
-
-## Automation
-
-### Install Script
-Use the provided installation script:
-```bash
-# Install all CLI tools
-./install.sh cli
-
-# Install specific category
-./install.sh terminals
-./install.sh editors
-```
-
-### Theme Switching
-Create aliases for quick theme switching:
-```bash
-# In your shell configuration
-alias everforest-dark='source ~/.everforest/switch-dark.sh'
-alias everforest-light='source ~/.everforest/switch-light.sh'
-```
-
-For questions or issues, please refer to the main [README.md](../README.md) or open an issue on GitHub.
+    code --uninstall-extension ivuorinen.everforest-resources

@@ -1,20 +1,22 @@
-# Everforest theme for Starship
+# Everforest {{variant}} theme for Starship
 # Generated from template - do not edit manually
 
+# The symbols need a Nerd Font
+
 format = """
-[]({{bg1}})\
+[\uE0B6]({{bg1}})\
 $username\
-[](bg:{{bg2}} fg:{{bg1}})\
+[\uE0B0](bg:{{bg2}} fg:{{bg1}})\
 $directory\
-[](fg:{{bg2}} bg:{{bg}})\
+[\uE0B0](fg:{{bg2}} bg:{{bg}})\
 $git_branch\
 $git_status\
-[](fg:{{bg}} bg:{{bg1}})\
+[\uE0B0](fg:{{bg}} bg:{{bg1}})\
 $nodejs\
 $rust\
 $golang\
 $php\
-[](fg:{{bg1}})\
+[\uE0B4]({{bg1}})\
 """
 
 # Disable the blank line at the start of the prompt
@@ -34,7 +36,7 @@ truncation_length = 3
 truncation_symbol = "…/"
 
 [git_branch]
-symbol = ""
+symbol = "\uE0A0"
 style = "bg:{{bg}} fg:{{green}}"
 format = '[ $symbol $branch ]($style)'
 
@@ -43,21 +45,21 @@ style = "bg:{{bg}} fg:{{red}}"
 format = '[$all_status$ahead_behind ]($style)'
 
 [nodejs]
-symbol = ""
+symbol = "\uE718"
 style = "bg:{{bg1}} fg:{{yellow}}"
 format = '[ $symbol ($version) ]($style)'
 
 [rust]
-symbol = ""
+symbol = "\uE7A8"
 style = "bg:{{bg1}} fg:{{orange}}"
 format = '[ $symbol ($version) ]($style)'
 
 [golang]
-symbol = ""
+symbol = "\uE627"
 style = "bg:{{bg1}} fg:{{aqua}}"
 format = '[ $symbol ($version) ]($style)'
 
 [php]
-symbol = ""
+symbol = "\uE73D"
 style = "bg:{{bg1}} fg:{{purple}}"
 format = '[ $symbol ($version) ]($style)'

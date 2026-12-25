@@ -1,167 +1,70 @@
 # Everforest Resources — Specification
 
-This document consolidates all gathered knowledge for the github.com/ivuorinen/everforest-resources repository. It is the authoritative spec for implementation. All instructions SHALL be followed strictly. LLM AGENTS SHALL NOT DEVIATE FROM THE THEME SPEC.
+LLM AGENTS SHALL NOT DEVIATE FROM THE THEME SPEC. If a task conflicts with it,
+stop and ask.
 
-## 1. Philosophy
+## 1. Rules
 
-- This repository is the unofficial hub for Everforest resources.
-- All outputs are generator-first, derived strictly from palettes/everforest.(json|yaml).
-- Template system: CLI tools use template.txt files with color placeholders (e.g., {{bg}}, {{fg}}, {{red}}) that are replaced by the generator.
-- CLI tools and prompts use ANSI-16 SGR codes only. No raw hex or 256-color indices.
-- GUI/editor themes may use hex values but only those emitted by the generator.
-- Generated artifacts MUST NOT be hand-edited.
+- Colors MUST come from `palettes/everforest.json`. Never write a hex color into
+  a template, a script or a document.
+- The palette MUST match upstream Everforest, as documented in
+  <https://github.com/sainnhe/everforest/blob/master/palette.md> and on
+  <https://everforest.vercel.app/palette>. Never adjust a color, also not to
+  improve contrast.
+- Generated files MUST NOT be edited by hand. They have the variant in their
+  name. Edit the template and run `npm run generate`.
+- Commit the template or palette together with the regenerated files.
+- Every theme MUST exist in all six variants: dark and light, each in hard,
+  medium and soft.
+- Documentation uses indented code blocks. Fenced blocks are not allowed.
+- Commit messages follow Conventional Commits.
 
-## 2. Theme Variants
+`npm run validate` checks the colors, the variants, the generated files and the
+code blocks.
 
-- Variants: dark/light × hard/medium/soft.
-- If a variant is missing, fallback to medium.
-- All variants MUST be present for terminals, CLI tools, editors, and web.
+## 2. Colors
 
-## 3. Repository Layout
+- Use the exact upstream colors wherever a tool supports them: as hex, as RGB
+  values or as 24-bit escape codes.
+- glances, htop, neofetch, ranger and tig only know the colors of the terminal.
+  Their themes MUST use ANSI names or numbers. The list is `ansiOnlyTools` in
+  `scripts/themes.mjs`.
+- jq before 1.8 rejects 24-bit colors. Its theme falls back to ANSI codes there.
+- Assign colors to roles as upstream does in `colors/everforest.vim`. Examples:
+  strings and functions green, keywords red, types yellow, numbers purple,
+  comments gray2, selections `bg_visual`.
+- File types: archives bold yellow, images and video purple, documents blue.
 
-- palettes/: canonical Everforest palette definitions (json/yaml).
-- scripts/: generator scripts (Node.js, mjs modules).
-- terminals/: WezTerm, Alacritty, Kitty, Windows Terminal, Ghostty.
-- web/: CSS vars, demo with Playwright snapshot tests.
-- cli/: all cli tools and prompts.
-- editors/: all IDEs and editors.
-- docs/: CLI.md and other documentation.
-- verify/: container verifier.
-- .github/: workflows, CODEOWNERS.
+## 3. Structure
 
-## 4. CLI Tools
+- `palettes/everforest.json`: the only source of colors.
+- `scripts/themes.mjs`: the list of themes (`targets`) and the renderer.
+- `cli/`, `terminals/`, `editors/`, `web/css/`: templates next to their output.
+- `editors/vscode/package.json`, `editors/vim-nvim/everforest_minimal.lua` and
+  `web/css/everforest.css` name the variants and are written by hand.
+- `install.sh`: installs the themes. The table at its top lists the source, the
+  destination and the activation of every file. VS Code gets an extension.
+- `verify.sh`: starts the tools with their themes in a Debian container.
+- `scripts/archive.sh`: packs the release archives. The release workflow runs it
+  for every `v*` tag.
+- `docs/audit/`: written by the audit tool, not by hand.
 
-- LS_COLORS: archives → bold yellow (orange), images → purple, docs → blue.
-- dircolors: generated alongside LS_COLORS.
-- eza/exa: export EXA_COLORS/EZA_COLORS.
-- ripgrep: ripgreprc with ANSI mappings.
-- fzf: FZF_DEFAULT_OPTS snippet with Everforest accents.
-- delta: git-delta config with ANSI mapping.
-- bat: minimal config forwarding to terminal theme.
-- htop: htoprc with color_scheme=0.
-- starship: starship.toml with Everforest accent mappings.
-- zsh: Pure and Powerlevel10k presets.
-- fish: color schemes, minimal prompt, Tide preset.
-- tmux: everforest.tmux.conf with ANSI mappings.
-- btop: modern htop alternative with color customization.
-- bottom: cross-platform system monitor with color themes.
-- glances: system monitoring tool with color themes.
-- neofetch: system information display with color support.
-- ranger: terminal file manager with color scheme support.
-- lf: lightweight file manager (ranger alternative).
-- mc: Midnight Commander with theme support.
-- lazygit: terminal UI for git with theme support.
-- gitui: terminal UI for git with color customization.
-- tig: text-mode git interface with color customization.
-- fd: find alternative with color output.
-- jq: JSON processor with syntax highlighting.
-- less: pager with color support via LESS_TERMCAP.
-- zoxide: smart cd command with prompt integration.
-- atuin: shell history with TUI theming.
+## 4. Installer
 
-## 5. Editors
+- Every installed theme has the variant in its path, so variants and existing
+  configuration do not overwrite each other.
+- An Everforest file is replaced. Any other file is kept, unless `--force` is
+  given.
+- It never activates a theme or edits a configuration file of the user.
+- It MUST run on bash 3.2, the version of macOS.
 
-- Neovim minimal:
-  - Lua module everforest_minimal.lua.
-    - Accepts setup({ variant, contrast }).
-    - Applies highlights from palette tokens.
-- VS Code:
-  - Generated themes for all six variants.
-  - package.json scaffold.
-  - Extension can be launched in Dev Host.
-- JetBrains (unified):
-  - Single .icls theme files for all variants.
-  - Compatible with IntelliJ, WebStorm, PyCharm, CLion, GoLand, PHPStorm, Rider.
-- Zed:
-  - JSON theme files for all six variants.
-- Sublime Text:
-  - .sublime-color-scheme files for all six variants.
+## 5. Adding a theme
 
-## 6. Web
+- Read the current documentation of the tool first. Most tools ignore unknown
+  keys without a message, so a wrong name looks like a working theme.
+- Add the template, a line in `targets` and a line in the table of
+  `install.sh`.
+- Add the package to `verify.sh` and a check to `tests/verify-tools.sh`, then
+  run `./verify.sh`.
 
-- CSS vars with media queries.
-- Playwright snapshots in CI for dark/light × hard/medium/soft.
-
-## 7. Installer
-
-- install.sh deploys configs under ~/.config (use `./install.sh cli` for CLI tools only).
-- Symlinks or copies files for shells, tools, editors unless file already exists.
-- If file already exists, check if it is an Everforest config.
-  - If it is, overwrite with new version.
-- Also loads dircolors automatically if available.
-
-## 8. Verifier
-
-- verify/verify.sh builds a Debian container with all cli tools.
-- Sources and validates all generated configs.
-- CI job cli-verify runs installer + verifier.
-
-## 9. CI/CD
-
-- build: generator + validation.
-- snapshots: Playwright demo renders, upload PNGs.
-- commitlint: Conventional Commits enforcement.
-- cli-verify: install + verify generated configs.
-- Branch protection requires build + snapshots + commitlint + cli-verify.
-
-## 10. Contributing
-
-- Edit only palettes/everforest.(json|yaml) and template.txt files.
-- Templates use placeholders: {{bg}}, {{fg}}, {{red}}, {{orange}}, {{yellow}}, {{green}}, {{aqua}}, {{blue}}, {{purple}}, {{gray1}}, {{gray2}}, {{gray3}}.
-- Run npm run generate and commit both palette + template + generated files.
-- Pre-commit hooks block raw hex and enforce regeneration.
-- LLM AGENTS SHALL NOT DEVIATE FROM THE THEME SPEC.
-
-TL;DR (README section)
-
-1. Edit only palettes and templates.
-2. Run generate.
-3. Commit palette + template + generated.
-4. CI must pass build + snapshots + verify.
-
-CODEOWNERS
-
-`* @ivuorinen`
-
-CONTRIBUTING.md rules
-
-- Never hardcode hex outside palettes.
-- Do not hand-edit generated files.
-- Edit templates using color placeholders only.
-- Add new targets by extending generator.
-- Commit style: Conventional Commits.
-- PR checklist: palette/template edits, regenerated, validated, snapshots included.
-
-## 11. Makefile
-
-Convenience targets:
-generate → npm run generate
-validate → npm run validate
-ci → npm run ci
-install-lscolors → copy LS_COLORS snippet
-demo → run web demo server
-snapshots → run Playwright snapshots
-
-## 12. Docs `docs/CLI.md`
-
-### Everforest CLI
-
-Contains overview of terminals, web, CLI tools, prompts, editors.
-Install with ./install.sh cli
-Verify with ENGINE=docker ./verify/verify.sh
-
-Notes:
-LLM AGENTS SHALL NOT DEVIATE FROM THE THEME SPEC. Use palettes or ANSI names. No raw hex.
-
-## 13. Release Checklist
-
-- Tag version (start v0.1.0).
-- Ensure build, snapshots, verify all pass.
-- Package VS Code extension (vsix).
-- Announce as unofficial Everforest resource hub.
-
-## 14. Enforcement
-
-- Indented code blocks MUST be used in all docs.
-- No triple backticks allowed.
-- All new contributions MUST follow this spec exactly.
+`CONTRIBUTING.md` describes the placeholders and the commands.

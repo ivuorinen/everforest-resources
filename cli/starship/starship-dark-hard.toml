@@ -1,20 +1,22 @@
 # Everforest dark-hard theme for Starship
 # Generated from template - do not edit manually
 
+# The symbols need a Nerd Font
+
 format = """
-[](#323c41)\
+[\uE0B6](#2e383c)\
 $username\
-[](bg:#3a454a fg:#323c41)\
+[\uE0B0](bg:#374145 fg:#2e383c)\
 $directory\
-[](fg:#3a454a bg:#2b3339)\
+[\uE0B0](fg:#374145 bg:#272e33)\
 $git_branch\
 $git_status\
-[](fg:#2b3339 bg:#323c41)\
+[\uE0B0](fg:#272e33 bg:#2e383c)\
 $nodejs\
 $rust\
 $golang\
 $php\
-[](fg:#323c41)\
+[\uE0B4](#2e383c)\
 """
 
 # Disable the blank line at the start of the prompt
@@ -22,42 +24,42 @@ add_newline = false
 
 [username]
 show_always = true
-style_user = "bg:#323c41 fg:#d3c6aa"
-style_root = "bg:#323c41 fg:#e67e80"
+style_user = "bg:#2e383c fg:#d3c6aa"
+style_root = "bg:#2e383c fg:#e67e80"
 format = '[$user ]($style)'
 disabled = false
 
 [directory]
-style = "bg:#3a454a fg:#7fbbb3"
+style = "bg:#374145 fg:#7fbbb3"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
 [git_branch]
-symbol = ""
-style = "bg:#2b3339 fg:#a7c080"
+symbol = "\uE0A0"
+style = "bg:#272e33 fg:#a7c080"
 format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "bg:#2b3339 fg:#e67e80"
+style = "bg:#272e33 fg:#e67e80"
 format = '[$all_status$ahead_behind ]($style)'
 
 [nodejs]
-symbol = ""
-style = "bg:#323c41 fg:#dbbc7f"
+symbol = "\uE718"
+style = "bg:#2e383c fg:#dbbc7f"
 format = '[ $symbol ($version) ]($style)'
 
 [rust]
-symbol = ""
-style = "bg:#323c41 fg:#e69875"
+symbol = "\uE7A8"
+style = "bg:#2e383c fg:#e69875"
 format = '[ $symbol ($version) ]($style)'
 
 [golang]
-symbol = ""
-style = "bg:#323c41 fg:#83c092"
+symbol = "\uE627"
+style = "bg:#2e383c fg:#83c092"
 format = '[ $symbol ($version) ]($style)'
 
 [php]
-symbol = ""
-style = "bg:#323c41 fg:#d699b6"
+symbol = "\uE73D"
+style = "bg:#2e383c fg:#d699b6"
 format = '[ $symbol ($version) ]($style)'

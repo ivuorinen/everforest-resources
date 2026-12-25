@@ -1,4 +1,4 @@
-# Everforest theme for tmux
+# Everforest {{variant}} theme for tmux
 # Generated from template - do not edit manually
 
 # Basic color scheme
@@ -17,6 +17,9 @@ set -g pane-border-style "fg={{gray1}}"
 set -g status-style "fg={{fg}},bg={{bg}}"
 set -g status-left-style "fg={{fg}},bg={{bg1}}"
 set -g status-right-style "fg={{fg}},bg={{bg1}}"
+
+# Copy mode and selections
+set -g mode-style "fg={{fg}},bg={{bg_visual}}"
 
 # Messages
 set -g message-style "fg={{fg}},bg={{bg1}}"
