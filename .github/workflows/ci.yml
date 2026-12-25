@@ -30,8 +30,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # editorconfig-checker downloads its binary through the GitHub API, which
+      # limits requests without a token by IP address, and runners share those
       - name: Run Biome and the EditorConfig check
         run: npm run lint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
   generate:
     name: Validate Themes
